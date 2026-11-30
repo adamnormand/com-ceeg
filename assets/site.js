@@ -12,6 +12,14 @@
   // Événements : un à la fois, en boucle (accueil seulement)
   var stage = document.getElementById('stage');
   if (!stage) return;
+  // Retire les événements déjà passés (au cas où le site n'a pas été reconstruit aujourd'hui)
+  var d = new Date(), today = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  [].slice.call(stage.querySelectorAll('.slide')).forEach(function (s) {
+    if (s.getAttribute('data-end') < today) s.parentNode.removeChild(s);
+  });
+  var first = stage.querySelector('.slide');
+  if (!first) { var sec = document.getElementById('prochains'); if (sec) sec.style.display = 'none'; return; }
+  first.classList.add('on');
   var slides = [].slice.call(stage.querySelectorAll('.slide'));
   var dots = document.getElementById('dots');
   var prog = document.getElementById('prog');

@@ -5,7 +5,11 @@ sys.path.insert(0, os.path.dirname(__file__))
 from content import *
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TODAY = datetime.date(2026, 11, 30)
+import zoneinfo
+TODAY = (datetime.date.fromisoformat(os.environ["CEEG_TODAY"]) if os.environ.get("CEEG_TODAY")
+         else datetime.datetime.now(zoneinfo.ZoneInfo("America/Toronto")).date())
+SITE = "https://" + open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "CNAME")).read().strip()
+SITEMAP = []  # pages à indexer
 SRC = "https://ceegim.com/wp-content/uploads/"
 MANIFEST = {}
 
@@ -37,7 +41,11 @@ ICONS = {
  "LinkedIn": '<path d="M5 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM3 9h4v12H3zm6 0h3.8v1.7c.6-1 1.9-2 3.9-2 4 0 4.3 2.6 4.3 6V21h-4v-5.6c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3V21H9z"/>',
 }
 
-def page(path, title, body, desc="", active="", og=""):
+def short(t, n=160):
+    t = " ".join(html.unescape(__import__("re").sub(r"<[^>]+>", "", t)).split())
+    return t if len(t) <= n else t[:n-1].rsplit(" ", 1)[0] + "…"
+
+def page(path, title, body, desc="", active="", og="", noindex=False, jsonld=""):
     depth = path.count("/")
     r = "../" * depth  # relative root
     nav = []
@@ -57,9 +65,15 @@ def page(path, title, body, desc="", active="", og=""):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(full_title)}</title>
-<meta name="description" content="{esc(desc or FOOTER_TEXT)}">
+<meta name="description" content="{esc(short(desc or FOOTER_TEXT))}">
+{'<meta name="robots" content="noindex">' if noindex else f'<link rel="canonical" href="{SITE}/{path}">'}
+<meta property="og:type" content="website"><meta property="og:site_name" content="Club Entrepreneur Étudiant Gaspé"><meta property="og:locale" content="fr_CA">
 <meta property="og:title" content="{esc(full_title)}">
-{f'<meta property="og:image" content="{r}{og}">' if og else ''}
+<meta property="og:description" content="{esc(short(desc or FOOTER_TEXT))}">
+<meta property="og:url" content="{SITE}/{path}">
+<meta property="og:image" content="{SITE}/{og or 'assets/img/hero-etudiants.jpg'}">
+<meta name="twitter:card" content="summary_large_image">
+{jsonld}
 <link rel="icon" href="{r}favicon.ico" sizes="any"><link rel="icon" href="{r}favicon-32.png" type="image/png" sizes="32x32"><link rel="icon" href="{r}favicon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="{r}apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -89,6 +103,7 @@ def page(path, title, body, desc="", active="", og=""):
 </body>
 </html>
 """
+    if not noindex: SITEMAP.append(path)
     dest = os.path.join(OUT, path, "index.html") if path else os.path.join(OUT, "index.html")
     os.makedirs(os.path.dirname(dest), exist_ok=True)
     with open(dest, "w", encoding="utf-8") as f: f.write(doc)
@@ -183,7 +198,7 @@ def build():
         meta_html = f'<p class="meta">{esc(meta)}</p>' if meta else ""
         btn = f'<a class="btn" href="{url}" rel="noopener">{"Billets" if "zeffy" in url else "Détails"}</a>' if url else ""
         pic = f'<img src="{img(image)}" alt="Affiche : {esc(title)}">' if image else "<div></div>"
-        slides += f'<article class="slide{" on" if k == 0 else ""}">{pic}<div><span class="date">{ev_when(e)}</span><h3>{esc(title)}</h3>{meta_html}<div class="d">{desc}</div>{btn}</div></article>'
+        slides += f'<article class="slide{" on" if k == 0 else ""}" data-end="{_en[:10]}">{pic}<div><span class="date">{ev_when(e)}</span><h3>{esc(title)}</h3>{meta_html}<div class="d">{desc}</div>{btn}</div></article>'
     nxt_html = (f'<section class="events-rot" id="prochains" aria-label="Prochains événements"><div class="wrap">'
                 f'<div class="ev-head"><h2 class="big">Prochains<br><em>événements</em></h2><div class="dots" id="dots" role="group" aria-label="Choisir un événement"></div></div>'
                 f'<div class="stage" id="stage" aria-live="polite">{slides}</div><div class="progress" aria-hidden="true"><i id="prog"></i></div></div></section>') if slides else ""
@@ -215,7 +230,24 @@ def build():
  <div><h2>Qu’est-ce qu’on fait ?</h2>{"".join(f"<p>{x}</p>" for x in HOME_WHAT)}</div>
 </div></section>
 <section><div class="wrap"><h2>Notre impact</h2><p class="lead">{HOME_IMPACT}</p><div class="cards">{progs}</div></div></section>'''
-    page("", "Accueil", body, og="assets/img/hero-etudiants.jpg")
+    import json
+    def iso(dt):
+        d = datetime.datetime.strptime(dt, "%Y-%m-%d %H:%M").replace(tzinfo=zoneinfo.ZoneInfo("America/Toronto"))
+        return d.isoformat()
+    org = {"@context": "https://schema.org", "@type": "Organization", "name": "Club Entrepreneur Étudiant Gaspé",
+           "alternateName": "CEEGIM", "url": SITE + "/", "logo": SITE + "/assets/img/logo-trim.png",
+           "email": EMAIL, "sameAs": list(SOCIAL.values()),
+           "description": "Organisme à but non lucratif qui opère des programmes favorisant l’entrepreneuriat sur le territoire de la MRC de la Côte-de-Gaspé."}
+    evs = []
+    for e in upcoming[:5]:
+        ev = {"@context": "https://schema.org", "@type": "Event", "name": e[4], "startDate": iso(e[1]), "endDate": iso(e[2]),
+              "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+              "organizer": {"@type": "Organization", "name": "Club Entrepreneur Étudiant Gaspé", "url": SITE + "/"},
+              "location": {"@type": "Place", "name": e[5] or "Gaspé"}}
+        if e[8]: ev["image"] = SITE + "/" + img(e[8])
+        evs.append(ev)
+    ld = "".join('<script type="application/ld+json">' + json.dumps(o, ensure_ascii=False).replace("</", "<\\/") + "</script>" for o in [org] + evs)
+    page("", "Accueil", body, og="assets/img/hero-etudiants.jpg", jsonld=ld)
 
     # --- à propos
     mem = "".join(f'<figure class="person"><img src="{img(i)}" alt="{esc(n)}" loading="lazy"><figcaption>{esc(n)}</figcaption></figure>' for n, i in MEMBERS)
@@ -253,7 +285,7 @@ def build():
         im = f'<img class="feat" src="{img(feat)}" alt="" loading="lazy">' if feat else ""
         arts.append(f'<article class="post" id="{s}">{im}<div><time>{fdate(d)}</time><h2>{esc(t)}</h2>{body_html}{gallery(extra)}</div></article>')
     body = hero("Nouvelles", "Les actualités du Club, de 2022 à aujourd’hui. Pour les nouvelles les plus récentes, suivez-nous sur Facebook et Instagram (@ceegim).", "2024/04/20231103_152321-min-scaled.jpg") + f'<section><div class="wrap narrow posts">{"".join(arts)}</div></section>'
-    page("nouvelles/", "Nouvelles", body, active="nouvelles/")
+    page("nouvelles/", "Nouvelles", body, desc="Les actualités du Club Entrepreneur Étudiant Gaspé : soirées, programmes, colloques et annonces, de 2022 à aujourd’hui.", active="nouvelles/")
 
     # --- événements
     up = "".join(ev_row(e) for e in upcoming) or "<p>Aucun événement à venir pour le moment. Suivez-nous sur Facebook (@ceegim).</p>"
@@ -263,7 +295,7 @@ def build():
     body = hero("Événements", "Partys, ateliers, colloques et activités de financement organisés par le Club.", "assets/img/clq-2026-gala.jpg") + f'''
 <section><div class="wrap"><h2>À venir</h2><div class="events">{up}</div></div></section>
 <section class="alt"><div class="wrap"><h2>Archives</h2>{pastb}</div></section>'''
-    page("evenements/", "Événements", body, active="evenements/")
+    page("evenements/", "Événements", body, desc="Partys, ateliers, colloques et activités de financement du Club Entrepreneur Étudiant Gaspé : événements à venir et archives.", active="evenements/")
 
     # --- partenaires
     groups = "".join(f'<h2>{g}</h2>{logos(items)}' for g, items in PARTNERS)
@@ -283,7 +315,7 @@ def build():
 
     # --- gala, beach party, privacy
     body = hero("Gala du mérite éducatif 2025", "", "2024/04/20231104_205653-min-scaled.jpg") + f'<section><div class="wrap narrow center"><img class="gala-logo" src="{img(GALA_LOGO)}" alt="Gala des finissants 2025"><p class="lead">Le Club Entrepreneur Étudiant Gaspé souligne la réussite des finissants. Voir aussi <a href="/nouvelles/#gala-finissant-2024">le Gala finissant 2024</a>.</p></div></section>'
-    page("gala/", "Gala des finissants 2025", body)
+    page("gala/", "Gala des finissants 2025", body, desc="Le Club Entrepreneur Étudiant Gaspé souligne la réussite des finissants au Gala du mérite éducatif.")
     body = hero("Beach Party 2024 – Fin de session", "", "2024/04/20231104_205646-min-scaled.jpg") + f'<section><div class="wrap center"><img class="rounded" src="{img(BEACH_PARTY_BANNER)}" alt="Beach Party 2024" loading="lazy"><p><a class="btn" href="/evenements/#16523-2024-05-04">Voir l’événement</a></p></div></section>'
     page("beach-party-2023-fin-de-session/", "Beach Party 2024 – Fin de session", body)
     body = hero("Politique de confidentialité", "", "2024/04/20231103_150524-min-scaled.jpg") + f'''<section><div class="wrap narrow">
@@ -291,11 +323,11 @@ def build():
 <h2>Contenu externe</h2><p>Les pages chargent les polices Google Fonts. Les liens vers Facebook, Instagram, LinkedIn ou Zeffy vous amènent sur ces plateformes, qui appliquent leurs propres politiques de confidentialité.</p>
 <h2>Hébergement</h2><p>GitHub, l’hébergeur, peut conserver des journaux techniques (comme l’adresse IP) pour des raisons de sécurité, selon sa propre politique.</p>
 <h2>Nous joindre</h2><p>Pour toute question : <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>.</p></div></section>'''
-    page("privacy-policy/", "Politique de confidentialité", body)
+    page("privacy-policy/", "Politique de confidentialité", body, desc="Ce site ne recueille aucune donnée personnelle. Informations sur le contenu externe et l’hébergement.")
 
     # --- 404
     body = hero("Page introuvable", "La page que vous cherchez a été déplacée lors de la migration du site.", "2024/04/20231103_150524-min-scaled.jpg") + '<section><div class="wrap center"><p><a class="btn" href="/">Accueil</a> <a class="btn ghost" href="/nouvelles/">Nouvelles</a> <a class="btn ghost" href="/evenements/">Événements</a></p></div></section>'
-    page("404/", "Page introuvable", body)
+    page("404/", "Page introuvable", body, noindex=True)
     os.replace(os.path.join(OUT, "404", "index.html"), os.path.join(OUT, "404.html")); os.rmdir(os.path.join(OUT, "404"))
     # 404.html is served for any bad URL at any depth: use root-relative paths
     _p = os.path.join(OUT, "404.html")
@@ -312,6 +344,13 @@ def build():
         seen.add(e[0]); redirect(f"event/{e[0]}/", f"evenements/#{e[0]}-{e[1][:10]}")
     redirect("events/", "evenements/")
     redirect("boutique/", "")
+
+    # --- sitemap + robots
+    urls = "".join(f"<url><loc>{SITE}/{u}</loc></url>" for u in SITEMAP)
+    with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
+        f.write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
+    with open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8") as f:
+        f.write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
 
     # --- manifest for the image-fetch workflow
     os.makedirs(os.path.join(OUT, "assets", "img"), exist_ok=True)
