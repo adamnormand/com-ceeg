@@ -183,7 +183,7 @@ def build():
 </div></section>
 <section class="alt"><div class="wrap"><h2>Notre impact</h2><p class="lead">{HOME_IMPACT}</p><div class="cards">{progs}</div></div></section>
 <section><div class="wrap"><h2>Nouvelles</h2><p class="lead">Le Club Entrepreneur Étudiant de Gaspé vous invite à découvrir ses dernières actualités.</p>
-<div class="cards">{"".join(post_card(p[0]) for p in POSTS[:3])}</div><p><a class="btn" href="/nouvelles/">Toutes les nouvelles</a></p></div></section>'''
+<div class="cards">{"".join(post_card(p[0]) for p in [p for p in POSTS if p[1] >= "2026"][:3])}</div><p><a class="btn" href="/nouvelles/">Toutes les nouvelles</a></p></div></section>'''
     page("", "Accueil", body, og="assets/img/hero-etudiants.jpg")
 
     # --- à propos
