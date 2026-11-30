@@ -163,6 +163,13 @@ def build():
     nxt_html = ""
     if nxt:
         nxt_html = f'<section class="next"><div class="wrap"><h2>Prochain événement</h2>{ev_row(nxt)}</div></section>'
+    # nouvelles de l'accueil : « Prochainement » (événement à venir) puis « Récemment »
+    post_when = lambda p: POST_EVENT_DATE.get(p[0], p[1])
+    recent = [p for p in POSTS if p[1] >= "2026"]
+    soon = sorted([p for p in recent if post_when(p) >= TODAY.isoformat()], key=post_when)[:3]
+    lately = sorted([p for p in recent if post_when(p) < TODAY.isoformat()], key=post_when, reverse=True)[:3]
+    news_html = "".join(f'<h3 class="year">{h}</h3><div class="cards">{"".join(post_card(p[0]) for p in ps)}</div>'
+                        for h, ps in (("Prochainement", soon), ("Récemment", lately)) if ps)
     progs = "".join(f'<a class="card" href="/programmes/{p["slug"]}/"><img src="{img(p["card"])}" alt="" loading="lazy"><div class="card-body"><h3>{esc(p["title"])}</h3><p>{PROGRAMME_BLURB[p["slug"]]}</p></div></a>' for p in PROGRAMMES)
     body = f'''<section class="home-hero"><div class="hero-box">
  <svg class="hero-art" viewBox="0 0 1392 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -177,7 +184,7 @@ def build():
 <div class="tagline"><div class="wrap">Nous entreprenons pour le futur de la Gaspésie !</div></div>
 {nxt_html}
 <section><div class="wrap"><h2>Nouvelles</h2><p class="lead">Le Club Entrepreneur Étudiant de Gaspé vous invite à découvrir ses dernières actualités.</p>
-<div class="cards">{"".join(post_card(p[0]) for p in [p for p in POSTS if p[1] >= "2026"][:3])}</div><p><a class="btn" href="/nouvelles/">Toutes les nouvelles</a></p></div></section>
+{news_html}<p><a class="btn" href="/nouvelles/">Toutes les nouvelles</a></p></div></section>
 <section class="alt"><div class="wrap grid3">
  <div><h2>Qui sommes-nous ?</h2>{"".join(f"<p>{x}</p>" for x in HOME_WHO)}</div>
  <div class="stack">{"".join(f'<img src="{img(i)}" alt="" loading="lazy">' for i in HOME_PHOTOS[:2])}</div>

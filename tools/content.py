@@ -202,6 +202,15 @@ POSTS = [
 ]
 # The WordPress post "a-determiner" (placeholder "À déterminer") is not carried over.
 
+# Date de l'événement annoncé par une nouvelle (AAAA-MM-JJ). Sur l'accueil, une nouvelle
+# dont l'événement est aujourd'hui ou plus tard va dans « Prochainement », les autres dans
+# « Récemment ». Une nouvelle absente de cette liste est classée selon sa date de publication.
+POST_EVENT_DATE = {
+ "soiree-fin-de-session-4-decembre-2026": "2026-12-04",
+ "party-fin-de-session-1er-mai-2027": "2027-05-01",
+ "dj-calone-au-festif-2026-09-19-a-22h": "2026-09-19",
+}
+
 # ---------------------------------------------------------------- événements
 LV = "Bar La Voûte, 114 rue de la Reine, Gaspé"
 LEG = "Légion canadienne, 197 rue Jacques-Cartier, Gaspé"
