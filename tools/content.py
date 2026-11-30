@@ -19,6 +19,10 @@ EMAIL = "info@ceegim.ca"
 
 # ---------------------------------------------------------------- programmes
 # key, slug, title, intro, services heading, services paragraphs, gallery, posts, events, partners, card image
+# Sections « Partenaires du programme » archivées le 30 novembre 2026 (anciens partenaires).
+# Les listes partners= ci-dessous sont gardées; mettre True pour réafficher les sections.
+SHOW_PROGRAMME_PARTNERS = False
+
 PROGRAMMES = [
  dict(slug="pex", title="Entreprendre X", card="2026/08/yes1.jpg",
   intro="Bienvenue dans le Programme Entreprendre X, une plateforme dynamique conçue pour catalyser l'esprit d'entreprise et l'innovation au sein de notre communauté. Notre programme offre aux membres une passerelle vers la concrétisation de leurs idées les plus audacieuses, que ce soit pour lancer des projets novateurs, des entreprises prometteuses ou des initiatives à impact social.",

@@ -276,7 +276,8 @@ def build():
         evs = sorted([e for s in p["events"] for e in ev_by.get(s, [])], key=lambda e: e[1], reverse=True)
         if evs:
             parts.append(f'<section class="alt"><div class="wrap"><h2>Événements du programme</h2><div class="events compact">{"".join(ev_row(e, full=False) for e in evs)}</div><p><a class="btn" href="/evenements/">Tous les événements</a></p></div></section>')
-        parts.append(f'<section><div class="wrap"><h2>Partenaires du programme</h2>{logos(p["partners"])}</div></section>')
+        if SHOW_PROGRAMME_PARTNERS and p["partners"]:
+            parts.append(f'<section><div class="wrap"><h2>Partenaires du programme</h2>{logos(p["partners"])}</div></section>')
         page(f'programmes/{p["slug"]}/', p["title"], "".join(parts), desc=p["intro"][:160], active="programmes/", og=img(p["card"]))
 
     # --- nouvelles
