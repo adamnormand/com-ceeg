@@ -100,6 +100,7 @@ MEMBERS = [
  ("Maeva Giroux Duguay","assets/img/membre-maeva-giroux-duguay.jpg"),
  ("Ève Minville","assets/img/membre-eve-minville.jpg"),
  ("Gabrielle Desbois","assets/img/membre-gabrielle-desbois.jpg"),
+ ("Juliette Roy","assets/img/membre-juliette-roy.jpg"),
 ]
 ALUMNI = [
  ("Maxim Chaput","2024/04/Maxim_Chaput.jpg",""),
