@@ -90,7 +90,7 @@ PROGRAMMES = [
   partners=["2024/04/20240429_202841-150x150.png","2024/04/20240429_161153-150x150.png"]),
 ]
 
-PROGRAMMES_INTRO = "Nous encourageons l'esprit entrepreneurial chez les étudiants et dans la communauté locale en leur fournissant les ressources, le réseau et les compétences nécessaires pour concrétiser leurs idées innovantes en projets tangibles. Notre initiative comprend huit programmes uniques."
+PROGRAMMES_INTRO = "Nous encourageons l'esprit entrepreneurial chez les étudiants et dans la communauté locale en leur fournissant les ressources, le réseau et les compétences nécessaires pour concrétiser leurs idées innovantes en projets tangibles."
 PROGRAMME_BLURB = {
  "pex": "Une passerelle vers la concrétisation des idées les plus audacieuses : projets novateurs, entreprises prometteuses et initiatives à impact social.",
  "festif": "La créativité et l'organisation d'événements festifs au sein de la communauté locale, pour renforcer les liens sociaux et culturels.",

@@ -43,6 +43,7 @@ nav{margin-left:auto;display:flex;align-items:center;gap:6px}
 .sub a{display:block;padding:10px 18px;font-size:.88rem;font-weight:500;color:var(--navy-2);text-decoration:none}
 .sub a:hover{background:var(--orange-soft);color:var(--orange-2)}
 .sub .sep{border-top:1px solid rgba(0,26,69,.12);margin-top:6px;padding-top:6px}
+#programmes,#nouvelles{scroll-margin-top:70px}
 .tb-social{margin:0 0 0 8px;display:flex;gap:8px}
 .tb-social a{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1.5px solid rgba(255,255,255,.35);color:#fff;transition:.2s}
 .tb-social a:hover{background:var(--orange);border-color:var(--orange);color:var(--navy-2)}

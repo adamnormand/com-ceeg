@@ -34,7 +34,7 @@ def fdate(d):
 def ftime(t): return t[11:16].replace(":", " h ") if t[11:16] != "00:00" else ""
 
 # « Nos activités » regroupe Nouvelles et Programmes dans un seul onglet (menu déroulant)
-NAV = [("Accueil",""),("À propos","a-propos/"),("Nos activités","programmes/"),
+NAV = [("Accueil",""),("À propos","a-propos/"),("Nos activités","activites/"),
        ("Événements","evenements/"),("Partenaires","partenaires/"),("Studio fond vert","studio-fond-vert/"),("Nous joindre","nous-joindre/")]
 if not SHOW_STUDIO: NAV = [n for n in NAV if n[1] != "studio-fond-vert/"]
 
@@ -54,10 +54,9 @@ def page(path, title, body, desc="", active="", og="", noindex=False, jsonld="")
     nav = []
     for label, href in NAV:
         cls = ' class="active"' if href == active else ""
-        if href == "programmes/":
-            if active in ("programmes/", "nouvelles/"): cls = ' class="active"'
-            sub = (f'<li><a href="{r}nouvelles/">Nouvelles</a></li>'
-                   f'<li class="sep"><a href="{r}programmes/">Tous les programmes</a></li>'
+        if href == "activites/":
+            sub = (f'<li><a href="{r}activites/#programmes">Nos programmes</a></li>'
+                   f'<li><a href="{r}activites/#nouvelles">Nouvelles</a></li><li class="sep" role="separator"></li>'
                    + "".join(f'<li><a href="{r}programmes/{p["slug"]}/">{esc(p["title"])}</a></li>' for p in ACTIVE_PROGRAMMES))
             nav.append(f'<li class="has-sub"><a href="{r}{href}"{cls}>{label}</a><ul class="sub">{sub}</ul></li>')
         else:
@@ -83,7 +82,7 @@ def page(path, title, body, desc="", active="", og="", noindex=False, jsonld="")
 <link rel="icon" href="{r}favicon.ico" sizes="any"><link rel="icon" href="{r}favicon-32.png" type="image/png" sizes="32x32"><link rel="icon" href="{r}favicon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="{r}apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{r}assets/site.css?v=20261130f">
+<link rel="stylesheet" href="{r}assets/site.css?v=20261130g">
 </head>
 <body>
 <header class="navbar">
@@ -114,13 +113,17 @@ def page(path, title, body, desc="", active="", og="", noindex=False, jsonld="")
     os.makedirs(os.path.dirname(dest), exist_ok=True)
     with open(dest, "w", encoding="utf-8") as f: f.write(doc)
 
-def redirect(path, target_from_root):
+def redirect(path, target_from_root, keep_hash=False):
     depth = path.count("/")
     t = "../" * depth + target_from_root
+    js = ""
+    if keep_hash:  # an old link with #fragment keeps it; otherwise the target's own fragment
+        base, _, frag = t.partition("#")
+        js = f'<script>location.replace("{base}"+(location.hash||"{"#" + frag if frag else ""}"))</script>'
     dest = os.path.join(OUT, path, "index.html"); os.makedirs(os.path.dirname(dest), exist_ok=True)
     with open(dest, "w", encoding="utf-8") as f:
         f.write(f'<!DOCTYPE html><html lang="fr-CA"><head><meta charset="utf-8"><title>Redirection</title>'
-                f'<meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url={t}">'
+                f'<meta name="robots" content="noindex">{js}<meta http-equiv="refresh" content="0; url={t}">'
                 f'<link rel="canonical" href="{t}"></head><body><p><a href="{t}">Continuer</a></p></body></html>')
 
 def hero(title, sub="", image=""):
@@ -139,7 +142,7 @@ POSTS_BY = {p[0]: p for p in POSTS}
 def post_card(slug):
     s, d, t, feat, body, extra = POSTS_BY[slug]
     im = f'<img src="{img(feat)}" alt="" loading="lazy">' if feat else '<div class="ph"></div>'
-    return (f'<a class="card" href="/nouvelles/#{s}">{im}<div class="card-body"><time>{fdate(d)}</time>'
+    return (f'<a class="card" href="/activites/#{s}">{im}<div class="card-body"><time>{fdate(d)}</time>'
             f'<h3>{esc(t)}</h3></div></a>')
 
 def ev_when(e):
@@ -229,7 +232,7 @@ def build():
 {sponsors_html}
 {nxt_html}
 <section><div class="wrap"><h2>Nouvelles</h2><p class="lead">Le Club Entrepreneur Étudiant de Gaspé vous invite à découvrir ses dernières actualités.</p>
-{news_html}<p><a class="btn" href="/nouvelles/">Toutes les nouvelles</a></p></div></section>
+{news_html}<p><a class="btn" href="/activites/#nouvelles">Toutes les nouvelles</a></p></div></section>
 <section class="alt"><div class="wrap grid3">
  <div><h2>Qui sommes-nous ?</h2>{"".join(f"<p>{x}</p>" for x in HOME_WHO)}</div>
  <div class="stack">{"".join(f'<img src="{img(i)}" alt="" loading="lazy">' for i in HOME_PHOTOS[:2])}</div>
@@ -267,8 +270,6 @@ def build():
 
     # --- programmes
     cards = "".join(f'<a class="card" href="/programmes/{p["slug"]}/"><img src="{img(p["card"])}" alt="" loading="lazy"><div class="card-body"><h3>{esc(p["title"])}</h3><p>{PROGRAMME_BLURB[p["slug"]]}</p></div></a>' for p in ACTIVE_PROGRAMMES)
-    body = hero("Programmes", PROGRAMMES_INTRO, "2024/04/20231103_153043-min-scaled.jpg") + f'<section><div class="wrap"><h2>Découvrez-les!</h2><div class="cards">{cards}</div></div></section>'
-    page("programmes/", "Programmes", body, desc=PROGRAMMES_INTRO, active="programmes/")
 
     ev_by = {}
     for e in EVENTS: ev_by.setdefault(e[0], []).append(e)
@@ -284,15 +285,21 @@ def build():
             parts.append(f'<section class="alt"><div class="wrap"><h2>Événements du programme</h2><div class="events compact">{"".join(ev_row(e, full=False) for e in evs)}</div><p><a class="btn" href="/evenements/">Tous les événements</a></p></div></section>')
         if SHOW_PROGRAMME_PARTNERS and p["partners"]:
             parts.append(f'<section><div class="wrap"><h2>Partenaires du programme</h2>{logos(p["partners"])}</div></section>')
-        page(f'programmes/{p["slug"]}/', p["title"], "".join(parts), desc=p["intro"][:160], active="programmes/", og=img(p["card"]))
+        page(f'programmes/{p["slug"]}/', p["title"], "".join(parts), desc=p["intro"][:160], active="activites/", og=img(p["card"]))
 
     # --- nouvelles
     arts = []
     for s, d, t, feat, body_html, extra in POSTS:
         im = f'<img class="feat" src="{img(feat)}" alt="" loading="lazy">' if feat else ""
         arts.append(f'<article class="post" id="{s}">{im}<div><time>{fdate(d)}</time><h2>{esc(t)}</h2>{body_html}{gallery(extra)}</div></article>')
-    body = hero("Nouvelles", "Les actualités du Club, de 2022 à aujourd’hui. Pour les nouvelles les plus récentes, suivez-nous sur Facebook et Instagram (@ceegim).", "2024/04/20231103_152321-min-scaled.jpg") + f'<section><div class="wrap narrow posts">{"".join(arts)}</div></section>'
-    page("nouvelles/", "Nouvelles", body, desc="Les actualités du Club Entrepreneur Étudiant Gaspé : soirées, programmes, colloques et annonces, de 2022 à aujourd’hui.", active="nouvelles/")
+    # --- « Nos activités » : programmes puis nouvelles, sur une seule page
+    body = (hero("Nos activités", "Les programmes que le Club opère et ses dernières nouvelles, au même endroit.", "2024/04/20231103_153043-min-scaled.jpg")
+            + f'<section id="programmes"><div class="wrap"><h2>Nos programmes</h2><p class="lead">{PROGRAMMES_INTRO}</p><div class="cards">{cards}</div></div></section>'
+            + f'<section class="alt" id="nouvelles"><div class="wrap"><h2>Nouvelles</h2><p class="lead">Les actualités du Club, de 2022 à aujourd’hui. Pour les nouvelles les plus récentes, suivez-nous sur Facebook et Instagram (@ceegim).</p></div>'
+            + f'<div class="wrap narrow posts">{"".join(arts)}</div></section>')
+    page("activites/", "Nos activités", body, desc="Les programmes du Club Entrepreneur Étudiant Gaspé et ses nouvelles : soirées, colloques et annonces, de 2022 à aujourd’hui.", active="activites/")
+    redirect("programmes/", "activites/#programmes", keep_hash=True)
+    redirect("nouvelles/", "activites/#nouvelles", keep_hash=True)
 
     # --- événements
     up = "".join(ev_row(e) for e in upcoming) or "<p>Aucun événement à venir pour le moment. Suivez-nous sur Facebook (@ceegim).</p>"
@@ -325,7 +332,7 @@ def build():
     page("studio-fond-vert/", "Studio fond vert", body, desc="Location de salle avec fond vert par le Club Entrepreneur Étudiant Gaspé : à venir.", active="studio-fond-vert/", noindex=True)
 
     # --- gala, beach party, privacy
-    body = hero("Gala du mérite éducatif 2025", "", "2024/04/20231104_205653-min-scaled.jpg") + f'<section><div class="wrap narrow center"><img class="gala-logo" src="{img(GALA_LOGO)}" alt="Gala des finissants 2025"><p class="lead">Le Club Entrepreneur Étudiant Gaspé souligne la réussite des finissants. Voir aussi <a href="/nouvelles/#gala-finissant-2024">le Gala finissant 2024</a>.</p></div></section>'
+    body = hero("Gala du mérite éducatif 2025", "", "2024/04/20231104_205653-min-scaled.jpg") + f'<section><div class="wrap narrow center"><img class="gala-logo" src="{img(GALA_LOGO)}" alt="Gala des finissants 2025"><p class="lead">Le Club Entrepreneur Étudiant Gaspé souligne la réussite des finissants. Voir aussi <a href="/activites/#gala-finissant-2024">le Gala finissant 2024</a>.</p></div></section>'
     page("gala/", "Gala des finissants 2025", body, desc="Le Club Entrepreneur Étudiant Gaspé souligne la réussite des finissants au Gala du mérite éducatif.")
     body = hero("Beach Party 2024 – Fin de session", "", "2024/04/20231104_205646-min-scaled.jpg") + f'<section><div class="wrap center"><img class="rounded" src="{img(BEACH_PARTY_BANNER)}" alt="Beach Party 2024" loading="lazy"><p><a class="btn" href="/evenements/#16523-2024-05-04">Voir l’événement</a></p></div></section>'
     page("beach-party-2023-fin-de-session/", "Beach Party 2024 – Fin de session", body)
@@ -337,7 +344,7 @@ def build():
     page("privacy-policy/", "Politique de confidentialité", body, desc="Ce site ne recueille aucune donnée personnelle. Informations sur le contenu externe et l’hébergement.")
 
     # --- 404
-    body = hero("Page introuvable", "La page que vous cherchez a été déplacée lors de la migration du site.", "2024/04/20231103_150524-min-scaled.jpg") + '<section><div class="wrap center"><p><a class="btn" href="/">Accueil</a> <a class="btn ghost" href="/nouvelles/">Nouvelles</a> <a class="btn ghost" href="/evenements/">Événements</a></p></div></section>'
+    body = hero("Page introuvable", "La page que vous cherchez a été déplacée lors de la migration du site.", "2024/04/20231103_150524-min-scaled.jpg") + '<section><div class="wrap center"><p><a class="btn" href="/">Accueil</a> <a class="btn ghost" href="/activites/#nouvelles">Nouvelles</a> <a class="btn ghost" href="/evenements/">Événements</a></p></div></section>'
     page("404/", "Page introuvable", body, noindex=True)
     os.replace(os.path.join(OUT, "404", "index.html"), os.path.join(OUT, "404.html")); os.rmdir(os.path.join(OUT, "404"))
     # 404.html is served for any bad URL at any depth: use root-relative paths
@@ -347,15 +354,15 @@ def build():
     # 404.html lives at root: fix relative prefix (it was built one level deep). Use absolute-root-safe rewrite later.
 
     # --- redirects for old WordPress URLs
-    for s, *_ in POSTS: redirect(f"{s}/", f"nouvelles/#{s}")
-    redirect("a-determiner/", "nouvelles/")
+    for s, *_ in POSTS: redirect(f"{s}/", f"activites/#{s}")
+    redirect("a-determiner/", "activites/#nouvelles")
     seen = set()
     for e in EVENTS:
         if e[0] in seen: continue
         seen.add(e[0]); redirect(f"event/{e[0]}/", f"evenements/#{e[0]}-{e[1][:10]}")
     redirect("events/", "evenements/")
     for _p in PROGRAMMES:
-        if _p["slug"] in ARCHIVED_PROGRAMMES: redirect(f'programmes/{_p["slug"]}/', "programmes/")
+        if _p["slug"] in ARCHIVED_PROGRAMMES: redirect(f'programmes/{_p["slug"]}/', "activites/#programmes")
     redirect("boutique/", "")
 
     # --- sitemap + robots
