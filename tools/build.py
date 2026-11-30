@@ -63,7 +63,7 @@ def page(path, title, body, desc="", active="", og=""):
 <link rel="icon" href="{r}favicon.ico" sizes="any"><link rel="icon" href="{r}favicon-32.png" type="image/png" sizes="32x32"><link rel="icon" href="{r}favicon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="{r}apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{r}assets/site.css?v=20261130a">
+<link rel="stylesheet" href="{r}assets/site.css?v=20261130b">
 </head>
 <body>
 <div class="topbar"><div class="wrap tb">
@@ -88,7 +88,7 @@ def page(path, title, body, desc="", active="", og=""):
  </div>
  <div class="wrap legal"><span>© {TODAY.year} Club Entrepreneur Étudiant Gaspé</span><a href="{r}privacy-policy/">Politique de confidentialité</a></div>
 </footer>
-<script src="{r}assets/site.js?v=20261130a"></script>
+<script src="{r}assets/site.js?v=20261130b"></script>
 </body>
 </html>
 """
@@ -166,9 +166,9 @@ def build():
     progs = "".join(f'<a class="card" href="/programmes/{p["slug"]}/"><img src="{img(p["card"])}" alt="" loading="lazy"><div class="card-body"><h3>{esc(p["title"])}</h3><p>{PROGRAMME_BLURB[p["slug"]]}</p></div></a>' for p in PROGRAMMES)
     body = f'''<section class="home-hero"><div class="hero-box">
  <svg class="hero-art" viewBox="0 0 1392 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-  <polygon fill="#fff" points="128,27 345,-6 541,300 305,300"/>
-  <polygon fill="#002b6b" points="95,207 212,151 306,300 160,300"/>
-  <g stroke-linecap="round" stroke-width="50" fill="none"><line x1="1208" y1="62" x2="1000" y2="330" stroke="#fff"/><line x1="1268" y1="82" x2="1080" y2="330" stroke="#002b6b"/><line x1="1282" y1="150" x2="1130" y2="340" stroke="#fff"/></g>
+  <polygon fill="#001a45" points="128,27 345,-6 541,300 305,300"/>
+  <polygon fill="#1d4fa3" points="95,207 212,151 306,300 160,300"/>
+  <g stroke-linecap="round" stroke-width="50" fill="none"><line x1="1208" y1="62" x2="1000" y2="330" stroke="#1d4fa3"/><line x1="1268" y1="82" x2="1080" y2="330" stroke="#f58220"/><line x1="1282" y1="150" x2="1130" y2="340" stroke="#1d4fa3"/></g>
  </svg>
  <h1>Club<br>Entrepreneur<br>Étudiant<span>Gaspé</span></h1>
  <div class="acee"><p><span>Fier membre du réseau de</span> <br>l’Association des clubs <br>d’entrepreneurs étudiants <br>du Québec</p><img src="assets/img/acee-badge.png" alt="ACEE" width="96" height="96"></div>
