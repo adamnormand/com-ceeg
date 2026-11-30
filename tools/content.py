@@ -97,6 +97,7 @@ VISION = "Un club-école reconnu au Québec, opéré par ses étudiants, encadr�
 ABOUT_IMGS = ["2024/04/20231103_151121.jpg", "2024/04/IMG_0440.jpg"]
 MEMBERS = [
  ("Adam Normand","2024/04/1699123429735-1-400x600.jpg"),("Éric Guenette","2024/04/Eric_Guenette.jpg"),
+ ("Maeva Giroux Duguay","assets/img/membre-maeva-giroux-duguay.jpg"),
 ]
 ALUMNI = [
  ("Maxim Chaput","2024/04/Maxim_Chaput.jpg",""),
