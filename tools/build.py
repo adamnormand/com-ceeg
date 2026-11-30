@@ -324,7 +324,7 @@ def build():
     grp = "".join(f'<div class="box"><h3>{g}</h3>{"".join(f"{mail_p(m)}" for m in ms)}</div>' for g, ms in CONTACT_GROUPS)
     icons = "".join(f'<a href="{u}" rel="noopener" aria-label="{n}"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">{ICONS[n]}</svg></a>' for n, u in SOCIAL.items())
     social = "".join(f'<a class="btn ghost" href="{u}" rel="noopener">{n}</a> ' for n, u in SOCIAL.items())
-    body = hero("Nous joindre", "", "assets/img/hero-nous-joindre.jpg", "91%") + f'''<section><div class="wrap"><p class="lead">{CONTACT_INTRO}</p>
+    body = hero("Nous joindre", "", "assets/img/nous-joindre-fond.jpg", "40%") + f'''<section><div class="wrap"><p class="lead">{CONTACT_INTRO}</p>
 <div class="boxes"><div class="box"><h3>Locaux</h3><p>{CONTACT_LOCAL}</p></div>
 <div class="box"><h3>Coordonnées</h3><p><a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a></p><p><a href="tel:+15142223064">{CONTACT_PHONE}</a></p></div>
 <div class="box"><h3>Social</h3><p>@ceegim sur toutes les plateformes</p><p>{social}</p></div></div>
