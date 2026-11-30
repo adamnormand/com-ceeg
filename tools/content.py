@@ -118,13 +118,13 @@ ALUMNI = [
  ("Marilou Coté","2024/04/Marilou_Cote.jpg",""),
  ("Cassie Rémillard","2024/04/Cassie_Remillard.jpg",""),
  ("Jordan Dunn","2024/05/400434308_1675837552906606_1893513502664205272_n-400x600.jpg",""),
- ("Louis-Thomas Roy","2024/05/438333142_2447048635477791_6827236886493433554_n-1-e1714570513950-500x750.jpg","Louis-Thomas Roy peut vous aider à développer vos projets et même vous en suggérer. Vous le voulez dans votre équipe si vous êtes innovant et ouvert aux propositions. Il a contribué à de nombreux évènements festifs du Club Entrepreneur Étudiant Gaspé et en a très bien assuré la sécurité des gens et des lieux."),
+ ("Louis-Thomas Roy","2024/05/438333142_2447048635477791_6827236886493433554_n-1-e1714570513950-500x750.jpg",""),
  ("Dia Djeinabou","2024/04/Dia_Djeinabou.jpg",""),
- ("Félix Larivière","2024/04/439762968_345020521920379_2758585465356664078_n-1-400x600.jpg","Félix Larivière est le meilleur photographe que vous pourriez connaître. Il est toujours disponible, peu importe l'événement. C'est une personne très sociable qui n'a pas peur des grandes foules et des gens qu'il ne connaît pas, donc il sait facilement vous mettre à l'aise, peu importe les circonstances."),
- ("Josianne Cyr-Duguay","2024/05/Design-sans-titre-7-2-870x1300.png","Josianne Cyr-Duguay est une maître en matière de nouvelle technologie. Elle sait comment bien programmer votre structure organisationnelle et comment bien faire un site web. Elle peut vous aider peu importe le problème à régler en matière de technologie."),
- ("Mathieu Vallière","2024/04/20221105_2234100-400x600.jpg","Mathieu Vallière est une personne très minutieuse dans son travail et tout ce qu'il touche se transforme comme par magie. Il est non seulement un bon auditeur, mais apporte d'excellents conseils peu importe le problème, personnel ou professionnel. Il est un homme de confiance."),
- ("Zacharie Comeau","2024/04/Zacharie_Comeau.jpg","Zacharie Comeau connaît bien le marketing. Il peut vous aider pour l'image de marque de votre compagnie ou pour la publicité, et peut travailler avec des délais très courts sans problème. Votre compagnie sera comme neuve avec Zacharie Comeau."),
- ("Evelyne Lavoie","2024/04/434616469_368675129460757_5608401057644334418_n-400x600.jpg","Evelyne Lavoie n'a pas peur de relever de nombreux défis. Elle aime principalement faire de nombreux voyages partout dans le monde. C'est une personne très sociable et de confiance, sur qui on peut compter peu importe les difficultés rencontrées."),
+ ("Félix Larivière","2024/04/439762968_345020521920379_2758585465356664078_n-1-400x600.jpg",""),
+ ("Josianne Cyr-Duguay","2024/05/Design-sans-titre-7-2-870x1300.png",""),
+ ("Mathieu Vallière","2024/04/20221105_2234100-400x600.jpg",""),
+ ("Zacharie Comeau","2024/04/Zacharie_Comeau.jpg",""),
+ ("Evelyne Lavoie","2024/04/434616469_368675129460757_5608401057644334418_n-400x600.jpg",""),
 ]
 
 # ---------------------------------------------------------------- accueil
