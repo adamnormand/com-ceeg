@@ -73,12 +73,12 @@ nav{margin-left:auto;display:flex;align-items:center;gap:6px}
 .sponsors{background:var(--navy-2);padding:34px 0 38px;border-top:4px solid var(--orange);overflow:hidden}
 .sponsors h2{text-align:center;font-size:.8rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--soft);margin:0 0 22px}
 .sponsors h2:after{display:none}
-.marquee{display:flex;width:max-content;animation:run 95s linear infinite}
+.marquee{display:flex;width:max-content;animation:run 95s linear infinite;will-change:transform;backface-visibility:hidden}
 .sponsors:hover .marquee{animation-play-state:paused}
 .track{display:flex;align-items:center;gap:56px;padding-right:56px}
 .track img{height:var(--h,64px);width:auto;max-width:none}
 @media (max-width:760px){.track{gap:40px;padding-right:40px}.track img{height:calc(var(--h,64px)*.72)}}
-@keyframes run{to{transform:translateX(-50%)}}
+@keyframes run{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 
 /* ---------- accueil : événements un à la fois ---------- */
 .events-rot{background:linear-gradient(180deg,var(--navy-2),var(--navy-3))}
@@ -248,6 +248,8 @@ h2.big{font:800 clamp(2.2rem,6vw,4.6rem)/.95 "League Spartan",Poppins,sans-serif
 /* apparition au défilement (seulement si le JS est actif) */
 .js .rv{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s ease}
 .js .rv.in{opacity:1;transform:none}
+/* la photo glisse de côté en apparaissant : on coupe ce qui dépasse pour éviter le défilement horizontal sur cellulaire */
+.feature{overflow-x:hidden;overflow-x:clip}
 .js .rv .pic{transform:translateX(40px);transition:transform .9s .1s ease}
 .js .flip.rv .pic{transform:translateX(-40px)}
 .js .rv.in .pic{transform:none}

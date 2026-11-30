@@ -82,7 +82,7 @@ def page(path, title, body, desc="", active="", og="", noindex=False, jsonld="")
 <link rel="icon" href="{r}favicon.ico" sizes="any"><link rel="icon" href="{r}favicon-32.png" type="image/png" sizes="32x32"><link rel="icon" href="{r}favicon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="{r}apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{r}assets/site.css?v=20261130n">
+<link rel="stylesheet" href="{r}assets/site.css?v=20261130o">
 </head>
 <body>
 <header class="navbar">
@@ -170,10 +170,13 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def sponsor_src(slug):
     return f"assets/img/partenaires/sur-bleu/{slug}.png"
 
+def png_size(src):
+    with open(os.path.join(ROOT, src), "rb") as f:
+        return struct.unpack(">II", f.read(24)[16:24])  # PNG IHDR
+
 def logo_h(src, area=8000, hmax=80, wmax=190):
     """Height (px) giving every logo about the same visual area in the sponsor strip."""
-    with open(os.path.join(ROOT, src), "rb") as f:
-        w, h = struct.unpack(">II", f.read(24)[16:24])  # PNG IHDR
+    w, h = png_size(src)
     r = w / h
     return round(min(hmax, (area / r) ** 0.5, wmax / r))
 
@@ -211,8 +214,12 @@ def build():
     nxt_html = (f'<section class="events-rot" id="prochains" aria-label="Prochains événements"><div class="wrap">'
                 f'<div class="ev-head"><h2 class="big">Prochains<br><em>événements</em></h2><div class="dots" id="dots" role="group" aria-label="Choisir un événement"></div></div>'
                 f'<div class="stage" id="stage" aria-live="polite">{slides}</div><div class="progress" aria-hidden="true"><i id="prog"></i></div></div></section>') if slides else ""
-    track1 = "".join(f'<img src="{sponsor_src(s)}" alt="{esc(n)}" style="--h:{logo_h(sponsor_src(s))}px" loading="lazy">' for s, n in SPONSORS)
-    track2 = "".join(f'<img src="{sponsor_src(s)}" alt="" style="--h:{logo_h(sponsor_src(s))}px" loading="lazy">' for s, n in SPONSORS)
+    # pas de loading="lazy" ici : Safari (iPhone) laissait des logos vides ou coupés dans la bande en mouvement
+    def strip_img(s, alt):
+        src = sponsor_src(s); h = logo_h(src); w, ih = png_size(src)
+        return f'<img src="{src}" alt="{alt}" width="{round(h * w / ih)}" height="{h}" style="--h:{h}px" decoding="async">'
+    track1 = "".join(strip_img(s, esc(n)) for s, n in SPONSORS)
+    track2 = "".join(strip_img(s, "") for s, n in SPONSORS)
     sponsors_html = (f'<section class="sponsors" aria-label="Nos commanditaires"><h2>Nos commanditaires</h2>'
                      f'<div class="marquee"><div class="track">{track1}</div><div class="track" aria-hidden="true">{track2}</div></div></section>')
     # nouvelles de l'accueil : « Prochainement » (événement à venir) puis « Récemment »
