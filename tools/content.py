@@ -94,7 +94,7 @@ PROGRAMME_BLURB = {
 # ---------------------------------------------------------------- à propos
 MISSION = "Favoriser l'esprit d'entreprise chez les étudiants et la communauté locale en leur fournissant les ressources, le réseau et les compétences nécessaires pour transformer leurs idées innovantes en projets concrets."
 VISION = "Un club-école reconnu au Québec, opéré par ses étudiants, encadré par un CA de professeurs, financé par ses propres activités, et dont chaque cohorte reprend le flambeau avec un cahier de passation plutôt qu’avec un souvenir."
-ABOUT_IMGS = ["2024/04/20231103_151121.jpg", "2024/04/IMG_0440.jpg"]
+ABOUT_IMGS = ["assets/img/apropos-groupe.jpg", "2024/04/IMG_0440.jpg"]  # [0] bandeau de la page (photo de groupe 2026-2027), [1] image Mission/Vision
 MEMBERS = [
  ("Adam Normand","2024/04/1699123429735-1-400x600.jpg"),("Éric Guenette","2024/04/Eric_Guenette.jpg"),
  ("Maeva Giroux Duguay","assets/img/membre-maeva-giroux-duguay.jpg"),
