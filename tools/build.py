@@ -63,18 +63,15 @@ def page(path, title, body, desc="", active="", og=""):
 <link rel="icon" href="{r}favicon.ico" sizes="any"><link rel="icon" href="{r}favicon-32.png" type="image/png" sizes="32x32"><link rel="icon" href="{r}favicon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="{r}apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{r}assets/site.css?v=20261130b">
+<link rel="stylesheet" href="{r}assets/site.css?v=20261130c">
 </head>
 <body>
-<div class="topbar"><div class="wrap tb">
- <details class="network"><summary>Réseau CEEGIM</summary><ul>{''.join(f'<li><a href="{u if u.startswith("http") else r}">{esc(n)}</a></li>' for n, u in NETWORK)}</ul></details>
- <p class="tb-social">{icons}</p>
-</div></div>
-<header class="site-header">
- <div class="wrap bar">
-  <a class="brand" href="{r}"><img src="{r}{img(LOGO)}" alt="Club Entrepreneur Étudiant Gaspé" width="190" height="107"></a>
+<header class="navbar">
+ <div class="nb-in">
+  <a class="brand" href="{r}"><img src="{r}assets/img/logo-trim.png" alt="Club Entrepreneur Étudiant Gaspé" width="136" height="44"></a>
   <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
-  <nav id="nav"><ul>{''.join(nav)}</ul></nav>
+  <nav id="nav"><ul class="menu">{''.join(nav)}<li><details class="network"><summary>Réseau CEEGIM</summary><ul class="sub">{''.join(f'<li><a href="{u if u.startswith("http") else r}">{esc(n)}</a></li>' for n, u in NETWORK)}</ul></details></li></ul>
+  <p class="tb-social">{icons}</p></nav>
  </div>
 </header>
 <main>
@@ -82,13 +79,13 @@ def page(path, title, body, desc="", active="", og=""):
 </main>
 <footer class="site-footer">
  <div class="wrap cols">
-  <div><img class="flogo" src="{r}{img(LOGO)}" alt="" width="160" height="90"><p>{FOOTER_TEXT}</p></div>
+  <div><img class="flogo" src="{r}assets/img/logo-trim.png" alt="" width="160" height="52"><p>{FOOTER_TEXT}</p></div>
   <div><h3>Nous joindre</h3><p>{ADDRESS}<br><a href="tel:+15142223064">{PHONE}</a><br><a href="mailto:{EMAIL}">{EMAIL}</a></p></div>
   <div><h3>@ceegim</h3><p class="social">{social}</p></div>
  </div>
  <div class="wrap legal"><span>© {TODAY.year} Club Entrepreneur Étudiant Gaspé</span><a href="{r}privacy-policy/">Politique de confidentialité</a></div>
 </footer>
-<script src="{r}assets/site.js?v=20261130b"></script>
+<script src="{r}assets/site.js?v=20261130c"></script>
 </body>
 </html>
 """
@@ -151,7 +148,7 @@ def logos(items):
 def build():
     if os.path.isdir(OUT):
         for name in os.listdir(OUT):
-            if name in (".git", "assets", ".github", "README.md", "CNAME", ".nojekyll", "favicon.ico", "favicon-32.png", "favicon-192.png", "apple-touch-icon.png", "tools"): continue
+            if name in (".git", "assets", ".github", "README.md", "CNAME", ".nojekyll", "favicon.ico", "favicon-32.png", "favicon-192.png", "apple-touch-icon.png", "tools", ".gitignore"): continue
             p = os.path.join(OUT, name)
             shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
 
@@ -159,10 +156,25 @@ def build():
     past = sorted([e for e in EVENTS if e[2][:10] < TODAY.isoformat()], key=lambda e: e[1], reverse=True)
 
     # --- accueil
-    nxt = upcoming[0] if upcoming else None
-    nxt_html = ""
-    if nxt:
-        nxt_html = f'<section class="next"><div class="wrap"><h2>Prochain événement</h2>{ev_row(nxt)}</div></section>'
+    slides = ""
+    for k, e in enumerate(upcoming[:3]):
+        _s, _st, _en, _ad, title, venue, cost, url, image, desc = e
+        meta = " · ".join(x for x in [venue, cost] if x)
+        meta_html = f'<p class="meta">{esc(meta)}</p>' if meta else ""
+        btn = f'<a class="btn" href="{url}" rel="noopener">{"Billets" if "zeffy" in url else "Détails"}</a>' if url else ""
+        pic = f'<img src="{img(image)}" alt="Affiche : {esc(title)}">' if image else "<div></div>"
+        slides += f'<article class="slide{" on" if k == 0 else ""}">{pic}<div><span class="date">{ev_when(e)}</span><h3>{esc(title)}</h3>{meta_html}<div class="d">{desc}</div>{btn}</div></article>'
+    nxt_html = (f'<section class="events-rot" id="prochains" aria-label="Prochains événements"><div class="wrap">'
+                f'<div class="ev-head"><h2 class="big">Prochains<br><em>événements</em></h2><div class="dots" id="dots" role="group" aria-label="Choisir un événement"></div></div>'
+                f'<div class="stage" id="stage" aria-live="polite">{slides}</div><div class="progress" aria-hidden="true"><i id="prog"></i></div></div></section>') if slides else ""
+    def logo_src(i):
+        f = "-".join(i.split("/")[:2]) + "-" + i.split("/")[-1]
+        img(i)
+        return "assets/img/logos/" + f
+    track1 = "".join(f'<img src="{logo_src(i)}" alt="Commanditaire" loading="lazy">' for i in PARTNERS[0][1])
+    track2 = "".join(f'<img src="{logo_src(i)}" alt="" loading="lazy">' for i in PARTNERS[0][1])
+    sponsors_html = (f'<section class="sponsors" aria-label="Nos commanditaires"><h2>Nos commanditaires</h2>'
+                     f'<div class="marquee"><div class="track">{track1}</div><div class="track" aria-hidden="true">{track2}</div></div></section>')
     # nouvelles de l'accueil : « Prochainement » (événement à venir) puis « Récemment »
     post_when = lambda p: POST_EVENT_DATE.get(p[0], p[1])
     recent = [p for p in POSTS if p[1] >= "2026"]
@@ -171,17 +183,13 @@ def build():
     news_html = "".join(f'<h3 class="year">{h}</h3><div class="cards">{"".join(post_card(p[0]) for p in ps)}</div>'
                         for h, ps in (("Prochainement", soon), ("Récemment", lately)) if ps)
     progs = "".join(f'<a class="card" href="/programmes/{p["slug"]}/"><img src="{img(p["card"])}" alt="" loading="lazy"><div class="card-body"><h3>{esc(p["title"])}</h3><p>{PROGRAMME_BLURB[p["slug"]]}</p></div></a>' for p in PROGRAMMES)
-    body = f'''<section class="home-hero"><div class="hero-box">
- <svg class="hero-art" viewBox="0 0 1392 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-  <polygon fill="#001a45" points="128,27 345,-6 541,300 305,300"/>
-  <polygon fill="#1d4fa3" points="95,207 212,151 306,300 160,300"/>
-  <g stroke-linecap="round" stroke-width="50" fill="none"><line x1="1208" y1="62" x2="1000" y2="330" stroke="#1d4fa3"/><line x1="1268" y1="82" x2="1080" y2="330" stroke="#f58220"/><line x1="1282" y1="150" x2="1130" y2="340" stroke="#1d4fa3"/></g>
- </svg>
- <h1>Club<br>Entrepreneur<br>Étudiant<span>Gaspé</span></h1>
- <div class="acee"><p><span>Fier membre du réseau de</span> <br>l’Association des clubs <br>d’entrepreneurs étudiants <br>du Québec</p><img src="assets/img/acee-badge.png" alt="ACEE" width="96" height="96"></div>
- <img class="hero-photo" src="assets/img/hero-etudiants.jpg" alt="Délégation du Club Entrepreneur Étudiant Gaspé au colloque de l’ACEE 2026" width="1367" height="911">
-</div></section>
-<div class="tagline"><div class="wrap">Nous entreprenons pour le futur de la Gaspésie !</div></div>
+    body = f'''<section class="home-hero"><div class="hero-in">
+ <p class="kicker">Club Entrepreneur Étudiant Gaspé</p>
+ <h1><span>Entreprendre</span><span class="o">pour la</span><span class="a">Gaspésie.</span></h1>
+ <p class="sub-t">Fier membre du réseau de l’Association des clubs d’entrepreneurs étudiants du Québec.</p>
+ <div class="cta"><a class="btn" href="#prochains">Prochains événements</a><a class="btn ghost" href="/a-propos/">Qui sommes-nous ?</a></div>
+</div><span class="scroll" aria-hidden="true"></span></section>
+{sponsors_html}
 {nxt_html}
 <section><div class="wrap"><h2>Nouvelles</h2><p class="lead">Le Club Entrepreneur Étudiant de Gaspé vous invite à découvrir ses dernières actualités.</p>
 {news_html}<p><a class="btn" href="/nouvelles/">Toutes les nouvelles</a></p></div></section>
@@ -273,6 +281,10 @@ def build():
     body = hero("Page introuvable", "La page que vous cherchez a été déplacée lors de la migration du site.", "2024/04/20231103_150524-min-scaled.jpg") + '<section><div class="wrap center"><p><a class="btn" href="/">Accueil</a> <a class="btn ghost" href="/nouvelles/">Nouvelles</a> <a class="btn ghost" href="/evenements/">Événements</a></p></div></section>'
     page("404/", "Page introuvable", body)
     os.replace(os.path.join(OUT, "404", "index.html"), os.path.join(OUT, "404.html")); os.rmdir(os.path.join(OUT, "404"))
+    # 404.html is served for any bad URL at any depth: use root-relative paths
+    _p = os.path.join(OUT, "404.html")
+    with open(_p, encoding="utf-8") as _f: _t = _f.read()
+    with open(_p, "w", encoding="utf-8") as _f: _f.write(_t.replace('"../', '"/').replace("('../", "('/"))
     # 404.html lives at root: fix relative prefix (it was built one level deep). Use absolute-root-safe rewrite later.
 
     # --- redirects for old WordPress URLs
