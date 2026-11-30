@@ -160,8 +160,6 @@ SPONSORS = [
 ]
 PARTNERS = [
  ("Commanditaires", [(f"assets/img/partenaires/{s}.png", n) for s, n in SPONSORS]),
- ("Institutionnels", ["2026/09/2-Copie-2.png","2026/09/9.png"]),
- ("Associatifs", ["2026/09/3-Copie.png","2026/09/4-Copie-2.png","2026/09/5.png","2026/09/10-1.png","2026/09/6.png","2026/09/7.png","2026/09/8.png"]),
 ]
 
 # ---------------------------------------------------------------- nous joindre
