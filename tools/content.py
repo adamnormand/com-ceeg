@@ -22,6 +22,9 @@ EMAIL = "info@ceegim.ca"
 # Sections « Partenaires du programme » archivées le 30 novembre 2026 (anciens partenaires).
 # Les listes partners= ci-dessous sont gardées; mettre True pour réafficher les sections.
 SHOW_PROGRAMME_PARTNERS = False
+# Programmes archivés le 30 novembre 2026 : plus affichés sur le site (menu, accueil, page Programmes).
+# Le contenu est gardé plus bas; retirer un identifiant de cette liste pour réafficher le programme.
+ARCHIVED_PROGRAMMES = {"pex", "cantine", "pdp"}   # Entreprendre X, Cantine, Développement professionnel
 
 PROGRAMMES = [
  dict(slug="pex", title="Entreprendre X", card="2026/08/yes1.jpg",

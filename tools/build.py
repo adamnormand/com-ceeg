@@ -10,6 +10,7 @@ TODAY = (datetime.date.fromisoformat(os.environ["CEEG_TODAY"]) if os.environ.get
          else datetime.datetime.now(zoneinfo.ZoneInfo("America/Toronto")).date())
 SITE = "https://" + open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "CNAME")).read().strip()
 SITEMAP = []  # pages à indexer
+ACTIVE_PROGRAMMES = [p for p in PROGRAMMES if p["slug"] not in ARCHIVED_PROGRAMMES]
 SRC = "https://ceegim.com/wp-content/uploads/"
 MANIFEST = {}
 
@@ -56,7 +57,7 @@ def page(path, title, body, desc="", active="", og="", noindex=False, jsonld="")
             if active in ("programmes/", "nouvelles/"): cls = ' class="active"'
             sub = (f'<li><a href="{r}nouvelles/">Nouvelles</a></li>'
                    f'<li class="sep"><a href="{r}programmes/">Tous les programmes</a></li>'
-                   + "".join(f'<li><a href="{r}programmes/{p["slug"]}/">{esc(p["title"])}</a></li>' for p in PROGRAMMES))
+                   + "".join(f'<li><a href="{r}programmes/{p["slug"]}/">{esc(p["title"])}</a></li>' for p in ACTIVE_PROGRAMMES))
             nav.append(f'<li class="has-sub"><a href="{r}{href}"{cls}>{label}</a><ul class="sub">{sub}</ul></li>')
         else:
             nav.append(f'<li><a href="{r}{href}"{cls}>{label}</a></li>')
@@ -217,7 +218,7 @@ def build():
     lately = sorted([p for p in recent if post_when(p) < TODAY.isoformat()], key=post_when, reverse=True)[:3]
     news_html = "".join(f'<h3 class="year">{h}</h3><div class="cards">{"".join(post_card(p[0]) for p in ps)}</div>'
                         for h, ps in (("Prochainement", soon), ("Récemment", lately)) if ps)
-    progs = "".join(f'<a class="card" href="/programmes/{p["slug"]}/"><img src="{img(p["card"])}" alt="" loading="lazy"><div class="card-body"><h3>{esc(p["title"])}</h3><p>{PROGRAMME_BLURB[p["slug"]]}</p></div></a>' for p in PROGRAMMES)
+    progs = "".join(f'<a class="card" href="/programmes/{p["slug"]}/"><img src="{img(p["card"])}" alt="" loading="lazy"><div class="card-body"><h3>{esc(p["title"])}</h3><p>{PROGRAMME_BLURB[p["slug"]]}</p></div></a>' for p in ACTIVE_PROGRAMMES)
     body = f'''<section class="home-hero"><div class="hero-in">
  <p class="kicker">Club Entrepreneur Étudiant Gaspé</p>
  <h1><span>Entreprendre</span><span class="o">pour la</span><span class="a">Gaspésie.</span></h1>
@@ -264,13 +265,13 @@ def build():
     page("a-propos/", "À propos", body, desc=MISSION, active="a-propos/", og=img(ABOUT_IMGS[0]))
 
     # --- programmes
-    cards = "".join(f'<a class="card" href="/programmes/{p["slug"]}/"><img src="{img(p["card"])}" alt="" loading="lazy"><div class="card-body"><h3>{esc(p["title"])}</h3><p>{PROGRAMME_BLURB[p["slug"]]}</p></div></a>' for p in PROGRAMMES)
+    cards = "".join(f'<a class="card" href="/programmes/{p["slug"]}/"><img src="{img(p["card"])}" alt="" loading="lazy"><div class="card-body"><h3>{esc(p["title"])}</h3><p>{PROGRAMME_BLURB[p["slug"]]}</p></div></a>' for p in ACTIVE_PROGRAMMES)
     body = hero("Programmes", PROGRAMMES_INTRO, "2024/04/20231103_153043-min-scaled.jpg") + f'<section><div class="wrap"><h2>Découvrez-les!</h2><div class="cards">{cards}</div></div></section>'
     page("programmes/", "Programmes", body, desc=PROGRAMMES_INTRO, active="programmes/")
 
     ev_by = {}
     for e in EVENTS: ev_by.setdefault(e[0], []).append(e)
-    for p in PROGRAMMES:
+    for p in ACTIVE_PROGRAMMES:
         parts = [hero(p["title"], p["intro"], PROG_BANNER.get(p["slug"], p["card"]))]
         parts.append(f'<section><div class="wrap narrow"><h2>{p["services_h"]}</h2>{"".join(f"<p>{s}</p>" for s in p["services"])}</div></section>')
         if p["gallery"]:
@@ -348,6 +349,8 @@ def build():
         if e[0] in seen: continue
         seen.add(e[0]); redirect(f"event/{e[0]}/", f"evenements/#{e[0]}-{e[1][:10]}")
     redirect("events/", "evenements/")
+    for _p in PROGRAMMES:
+        if _p["slug"] in ARCHIVED_PROGRAMMES: redirect(f'programmes/{_p["slug"]}/', "programmes/")
     redirect("boutique/", "")
 
     # --- sitemap + robots
