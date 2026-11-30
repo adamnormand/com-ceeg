@@ -317,7 +317,7 @@ def build():
 
     # --- partenaires
     groups = "".join(f'<h2>{g}</h2>{logos(items)}' for g, items in PARTNERS)
-    body = hero("Partenaires", "Ensemble, nous entreprenons!", "2024/04/20231104_175832-min-scaled.jpg") + f'<section><div class="wrap"><p class="lead">{PARTNERS_INTRO}</p>{groups}</div></section>'
+    body = hero("Partenaires", "Ensemble, nous entreprenons!", "assets/img/partenaires-fond.jpg") + f'<section><div class="wrap"><p class="lead">{PARTNERS_INTRO}</p>{groups}</div></section>'
     page("partenaires/", "Partenaires", body, desc=PARTNERS_INTRO, active="partenaires/")
 
     # --- nous joindre
