@@ -82,7 +82,7 @@ def page(path, title, body, desc="", active="", og="", noindex=False, jsonld="")
 <link rel="icon" href="{r}favicon.ico" sizes="any"><link rel="icon" href="{r}favicon-32.png" type="image/png" sizes="32x32"><link rel="icon" href="{r}favicon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="{r}apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{r}assets/site.css?v=20261130i">
+<link rel="stylesheet" href="{r}assets/site.css?v=20261130j">
 </head>
 <body>
 <header class="navbar">
@@ -239,7 +239,7 @@ def build():
 </div></section>
 <section class="feature flip rv"><div class="wrap split">
  <div class="txt"><p class="eyebrow">02 · Nos actions</p><h2 class="big">Qu’est-ce qu’on fait ?</h2>{"".join(f"<p>{x}</p>" for x in HOME_WHAT)}<p><a class="btn ghost" href="/activites/">Voir nos activités</a></p></div>
- <div class="pic"><img src="{img(HOME_PHOTOS[1])}" alt="" loading="lazy"></div>
+ <div class="pic"><img src="assets/img/accueil-clq-2026.jpg" alt="Des membres du club au CLQ 2026" width="1400" height="933" loading="lazy"></div>
 </div></section>
 <section class="rv"><div class="wrap"><p class="eyebrow">03 · Notre impact</p><h2 class="big">Notre impact</h2><p class="lead">{HOME_IMPACT}</p><div class="cards">{progs}</div></div></section>
 <section class="slogan" aria-hidden="true"><div class="wrap"><p><span>Entreprendre</span><span class="o">pour la</span><span class="a">Gaspésie.</span></p></div></section>'''
