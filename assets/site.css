@@ -219,3 +219,37 @@ time{display:block;font-size:.82rem;color:var(--soft);font-weight:500;margin-bot
 
 /* page « à venir » */
 .soon{font-family:"League Spartan",Poppins,sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(3rem,10vw,7rem);line-height:1;color:var(--orange);margin:0 0 .3em}
+
+/* ---------- accueil : grandes sections, slogan, apparition ---------- */
+.eyebrow{display:flex;align-items:center;gap:12px;font:600 .78rem Poppins,sans-serif;text-transform:uppercase;letter-spacing:.18em;color:var(--soft);margin:0 0 1rem}
+.eyebrow:before{content:"";flex:none;width:44px;height:4px;background:var(--orange);border-radius:2px}
+h2.big{font:800 clamp(2.2rem,6vw,4.6rem)/.95 "League Spartan",Poppins,sans-serif;text-transform:uppercase;letter-spacing:-.01em;margin-bottom:.5em}
+.feature{padding:clamp(64px,10vw,130px) 0}
+.split{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,6vw,80px);align-items:center}
+.flip .split{grid-template-columns:.9fr 1.1fr}.flip .txt{order:2}.flip .pic{order:1}
+.split .txt p{font-size:1.08rem;color:var(--text)}
+.split .txt p.eyebrow{font-size:.78rem;color:var(--soft)}
+.split .pic{position:relative}
+.split .pic:before{content:"";position:absolute;inset:18px -18px -18px 18px;border:3px solid var(--orange);border-radius:var(--r);z-index:0}
+.flip .pic:before{inset:18px 18px -18px -18px}
+.split .pic img{position:relative;z-index:1;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r);box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.wrap>h2.big:after{width:72px;height:6px;border-radius:3px}
+.slogan{padding:clamp(56px,9vw,120px) 0;background:var(--navy-3);overflow:hidden;border-top:1px solid rgba(255,255,255,.08)}
+.slogan p{margin:0;display:flex;flex-direction:column;font:800 clamp(2.6rem,10.5vw,9rem)/.9 "League Spartan",Poppins,sans-serif;text-transform:uppercase;letter-spacing:-.015em;color:#fff}
+.slogan .o{color:transparent;-webkit-text-stroke:2px var(--soft)}
+.slogan .a{color:var(--orange)}
+
+/* apparition au défilement (seulement si le JS est actif) */
+.js .rv{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s ease}
+.js .rv.in{opacity:1;transform:none}
+.js .rv .pic{transform:translateX(40px);transition:transform .9s .1s ease}
+.js .flip.rv .pic{transform:translateX(-40px)}
+.js .rv.in .pic{transform:none}
+@media (max-width:900px){
+ .split,.flip .split{grid-template-columns:1fr}.flip .txt,.flip .pic{order:0}
+ .split .pic{max-width:520px}.split .pic img{aspect-ratio:4/3}
+ .split .pic:before,.flip .pic:before{inset:12px -10px -12px 10px}
+ .slogan .o{-webkit-text-stroke-width:1.5px}
+}
+@media (prefers-reduced-motion:reduce){.js .rv,.js .rv .pic{opacity:1;transform:none;transition:none}}
+.nw{white-space:nowrap}
