@@ -35,7 +35,8 @@ def ftime(t): return t[11:16].replace(":", " h ") if t[11:16] != "00:00" else ""
 
 # « Nos activités » regroupe Nouvelles et Programmes dans un seul onglet (menu déroulant)
 NAV = [("Accueil",""),("À propos","a-propos/"),("Nos activités","programmes/"),
-       ("Événements","evenements/"),("Partenaires","partenaires/"),("Nous joindre","nous-joindre/")]
+       ("Événements","evenements/"),("Partenaires","partenaires/"),("Studio fond vert","studio-fond-vert/"),("Nous joindre","nous-joindre/")]
+if not SHOW_STUDIO: NAV = [n for n in NAV if n[1] != "studio-fond-vert/"]
 
 ICONS = {
  "Facebook": '<path d="M14 8h3V4h-3c-2.8 0-4 1.7-4 4.2V10H7v4h3v8h4v-8h3l1-4h-4V8.5c0-.4.2-.5.5-.5z"/>',
@@ -318,6 +319,10 @@ def build():
 <div class="box"><h3>Social</h3><p>@ceegim sur toutes les plateformes</p><p>{social}</p></div></div>
 <h2>L’équipe</h2><div class="boxes">{grp}</div></div></section>'''
     page("nous-joindre/", "Nous joindre", body, desc=CONTACT_INTRO, active="nous-joindre/")
+
+    # --- studio fond vert (location de salle) : page « À venir »
+    body = hero("Studio fond vert", "Location de salle avec fond vert.", "2024/04/20231103_150524-min-scaled.jpg") + '''<section><div class="wrap center"><p class="soon">À venir</p><p class="lead" style="margin-inline:auto">Cette page sera bientôt complétée. Pour toute question, écrivez-nous à <a href="mailto:''' + CONTACT_EMAIL + '''">''' + CONTACT_EMAIL + '''</a>.</p></div></section>'''
+    page("studio-fond-vert/", "Studio fond vert", body, desc="Location de salle avec fond vert par le Club Entrepreneur Étudiant Gaspé : à venir.", active="studio-fond-vert/", noindex=True)
 
     # --- gala, beach party, privacy
     body = hero("Gala du mérite éducatif 2025", "", "2024/04/20231104_205653-min-scaled.jpg") + f'<section><div class="wrap narrow center"><img class="gala-logo" src="{img(GALA_LOGO)}" alt="Gala des finissants 2025"><p class="lead">Le Club Entrepreneur Étudiant Gaspé souligne la réussite des finissants. Voir aussi <a href="/nouvelles/#gala-finissant-2024">le Gala finissant 2024</a>.</p></div></section>'

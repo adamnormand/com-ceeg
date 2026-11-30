@@ -24,6 +24,10 @@ EMAIL = "info@ceegim.ca"
 SHOW_PROGRAMME_PARTNERS = False
 # Programmes archivés le 30 novembre 2026 : plus affichés sur le site (menu, accueil, page Programmes).
 # Le contenu est gardé plus bas; retirer un identifiant de cette liste pour réafficher le programme.
+# Page « Studio fond vert » (location de salle) : texte « À venir » pour l'instant.
+# Mettre False pour la retirer du menu (la page reste accessible par son adresse).
+SHOW_STUDIO = True
+
 ARCHIVED_PROGRAMMES = {"pex", "cantine", "pdp"}   # Entreprendre X, Cantine, Développement professionnel
 
 PROGRAMMES = [

@@ -215,3 +215,6 @@ time{display:block;font-size:.82rem;color:var(--soft);font-weight:500;margin-bot
  .progress{display:none}
  *{transition-duration:.01ms!important}
 }
+
+/* page « à venir » */
+.soon{font-family:"League Spartan",Poppins,sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(3rem,10vw,7rem);line-height:1;color:var(--orange);margin:0 0 .3em}
