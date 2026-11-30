@@ -178,9 +178,9 @@ PARTNERS = [
 CONTACT_INTRO = "Pour toute question concernant nos programmes, services ou toute autre information, veuillez nous contacter aux adresses indiquées ci-dessous. Nous vous répondrons dans les plus brefs délais. Merci de votre intérêt pour le Club Entrepreneur Étudiant de Gaspé (CEEG)."
 CONTACT_LOCAL = "Club Entrepreneur Étudiant Gaspé<br>Local 100 au R-D-C<br>96, rue Jacques Cartier<br>Gaspé (Québec) G4X 2S8"
 CONTACT_GROUPS = [
- ("Présidence", ["presidence@ceegim.ca", "maxim.chaput@ceegim.com"]),
- ("Marketing", ["marketing@ceegim.ca", "carolane.cote@ceegim.com"]),
- ("Finances", ["finances@ceegim.ca", "marilou.cote@ceegim.com"]),
+ ("Présidente", ["maeva.giroux.duguay@ceegim.com"]),
+ ("Marketing", ["mya.cloutier@ceegim.com"]),
+ ("Finance", ["eve.minville@ceegim.com"]),
  ("Personnes ressources", ["eric.guenette@ceegim.com", "adam.normand@ceegim.com"]),
 ]
 CONTACT_EMAIL = "info@ceegim.ca"
