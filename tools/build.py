@@ -32,7 +32,8 @@ def fdate(d):
 
 def ftime(t): return t[11:16].replace(":", " h ") if t[11:16] != "00:00" else ""
 
-NAV = [("Accueil",""),("Nouvelles","nouvelles/"),("À propos","a-propos/"),("Programmes","programmes/"),
+# « Nos activités » regroupe Nouvelles et Programmes dans un seul onglet (menu déroulant)
+NAV = [("Accueil",""),("À propos","a-propos/"),("Nos activités","programmes/"),
        ("Événements","evenements/"),("Partenaires","partenaires/"),("Nous joindre","nous-joindre/")]
 
 ICONS = {
@@ -52,7 +53,10 @@ def page(path, title, body, desc="", active="", og="", noindex=False, jsonld="")
     for label, href in NAV:
         cls = ' class="active"' if href == active else ""
         if href == "programmes/":
-            sub = "".join(f'<li><a href="{r}programmes/{p["slug"]}/">{esc(p["title"])}</a></li>' for p in PROGRAMMES)
+            if active in ("programmes/", "nouvelles/"): cls = ' class="active"'
+            sub = (f'<li><a href="{r}nouvelles/">Nouvelles</a></li>'
+                   f'<li class="sep"><a href="{r}programmes/">Tous les programmes</a></li>'
+                   + "".join(f'<li><a href="{r}programmes/{p["slug"]}/">{esc(p["title"])}</a></li>' for p in PROGRAMMES))
             nav.append(f'<li class="has-sub"><a href="{r}{href}"{cls}>{label}</a><ul class="sub">{sub}</ul></li>')
         else:
             nav.append(f'<li><a href="{r}{href}"{cls}>{label}</a></li>')
@@ -77,7 +81,7 @@ def page(path, title, body, desc="", active="", og="", noindex=False, jsonld="")
 <link rel="icon" href="{r}favicon.ico" sizes="any"><link rel="icon" href="{r}favicon-32.png" type="image/png" sizes="32x32"><link rel="icon" href="{r}favicon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="{r}apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{r}assets/site.css?v=20261130e">
+<link rel="stylesheet" href="{r}assets/site.css?v=20261130f">
 </head>
 <body>
 <header class="navbar">
