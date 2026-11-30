@@ -235,7 +235,7 @@ def build():
 {news_html}<p><a class="btn" href="/activites/#nouvelles">Toutes les nouvelles</a></p></div></section>
 <section class="alt feature rv"><div class="wrap split">
  <div class="txt"><p class="eyebrow">01 · Le club</p><h2 class="big">Qui <span class="nw">sommes-nous&nbsp;?</span></h2>{"".join(f"<p>{x}</p>" for x in HOME_WHO)}<p><a class="btn ghost" href="/a-propos/">Rencontrer l’équipe</a></p></div>
- <div class="pic"><img src="{img(HOME_PHOTOS[0])}" alt="" loading="lazy"></div>
+ <div class="pic"><img src="assets/img/accueil-qui-sommes-nous.jpg" alt="Des membres du club en soirée au CLQ 2026" width="1400" height="933" loading="lazy"></div>
 </div></section>
 <section class="feature flip rv"><div class="wrap split">
  <div class="txt"><p class="eyebrow">02 · Nos actions</p><h2 class="big">Qu’est-ce qu’on fait ?</h2>{"".join(f"<p>{x}</p>" for x in HOME_WHAT)}<p><a class="btn ghost" href="/activites/">Voir nos activités</a></p></div>
