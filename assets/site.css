@@ -66,13 +66,14 @@ nav{margin-left:auto;display:flex;align-items:center;gap:6px}
 @keyframes dot{0%{transform:translateY(0);opacity:1}70%{transform:translateY(14px);opacity:0}100%{opacity:0}}
 
 /* ---------- accueil : commanditaires (défilement) ---------- */
-.sponsors{background:#fff;padding:34px 0 38px;border-top:4px solid var(--orange);overflow:hidden}
-.sponsors h2{text-align:center;font-size:.8rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--blue);margin:0 0 20px}
+.sponsors{background:var(--navy-2);padding:34px 0 38px;border-top:4px solid var(--orange);overflow:hidden}
+.sponsors h2{text-align:center;font-size:.8rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--soft);margin:0 0 22px}
 .sponsors h2:after{display:none}
-.marquee{display:flex;width:max-content;animation:run 55s linear infinite}
+.marquee{display:flex;width:max-content;animation:run 95s linear infinite}
 .sponsors:hover .marquee{animation-play-state:paused}
 .track{display:flex;align-items:center;gap:56px;padding-right:56px}
-.track img{height:92px;width:92px;object-fit:contain}
+.track img{height:var(--h,64px);width:auto;max-width:none}
+@media (max-width:760px){.track{gap:40px;padding-right:40px}.track img{height:calc(var(--h,64px)*.72)}}
 @keyframes run{to{transform:translateX(-50%)}}
 
 /* ---------- accueil : événements un à la fois ---------- */

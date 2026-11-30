@@ -128,8 +128,38 @@ HOME_PHOTOS = ["2024/04/20231103_151123-500x350.jpg","2024/04/434656501_75117510
 
 # ---------------------------------------------------------------- partenaires
 PARTNERS_INTRO = "Nous tenons à remercier chaleureusement nos partenaires pour leur soutien précieux. Leur collaboration nous permet d'avancer dans notre mission d'innovation et de croissance. Ensemble, nous sommes déterminés à contribuer au succès des entreprises locales."
+# Commanditaires 2026-2027 (bannière « Merci à nos partenaires »). Pour chaque slug :
+#   assets/img/partenaires/<slug>.png          logo en couleur (page Partenaires, tuiles blanches)
+#   assets/img/partenaires/sur-bleu/<slug>.png version lisible sur fond bleu (bande défilante de l'accueil)
+SPONSORS = [
+ ("st-hubert","St-Hubert"),
+ ("hg-division","Le Réseau HG Division"),
+ ("depanneur-gaetan-boulay","Dépanneur Gaëtan Boulay"),
+ ("iga-cronier","Marché IGA Cronier"),
+ ("agres-de-peche-acpg","Les Agrès de Pêche ACPG inc."),
+ ("bijouterie-dary","Bijouterie Dary"),
+ ("brise-bise","Brise-Bise"),
+ ("la-revolte","La Révolte Resto-Pub"),
+ ("rona","RONA"),
+ ("transport-jacques-plourde","Transport Jacques Plourde"),
+ ("pecheries-gaspesiennes","Les Pêcheries Gaspésiennes"),
+ ("la-maison-meraki","La Maison Meraki"),
+ ("hotel-motel-grande-vallee","Hôtel Motel Grande-Vallée"),
+ ("nr-duguay-construction","N&R Duguay Construction"),
+ ("clinique-visuelle-maxime-pare","Clinique visuelle Maxime Paré"),
+ ("depanneur-caroline","Dépanneur Caroline"),
+ ("uniprix","Uniprix"),
+ ("cloridorme","Municipalité de Cloridorme"),
+ ("imprimerie-du-havre","Imprimerie du Havre"),
+ ("salon-nous-deux","Salon de coiffure Nous Deux"),
+ ("iga-ja-fournier","Marché IGA J-A Fournier"),
+ ("roulottes-real-blouin","Roulottes Réal Blouin"),
+ ("coiffeur-jean-marc","Coiffeur Jean-Marc"),
+ ("b-giroux-construction","B Giroux (M) Construction"),
+ ("marche-ami","Marché Ami"),
+]
 PARTNERS = [
- ("Commanditaires", ["2026/09/17.png","2026/09/18.png","2026/09/15-Copie-2.png","2026/09/6.png","2026/09/16.png","2026/09/14-1.png","2026/09/cloridorme.png","2026/09/13-1.png","2026/09/1-Copie-2.png","2026/09/20-Copie-2.png","2024/05/5-1.png","2026/09/21-Copie.png","2026/09/11.png","2026/09/9.png","2024/05/2.png","2024/05/3.png","2024/05/1.png","2024/05/4.png"]),
+ ("Commanditaires", [(f"assets/img/partenaires/{s}.png", n) for s, n in SPONSORS]),
  ("Institutionnels", ["2026/09/2-Copie-2.png","2026/09/9.png"]),
  ("Associatifs", ["2026/09/3-Copie.png","2026/09/4-Copie-2.png","2026/09/5.png","2026/09/10-1.png","2026/09/6.png","2026/09/7.png","2026/09/8.png"]),
 ]

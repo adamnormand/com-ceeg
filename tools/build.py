@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Generate the static CEEG site into OUT from content.py."""
-import os, sys, html, datetime, shutil
+import os, sys, html, datetime, shutil, struct
 sys.path.insert(0, os.path.dirname(__file__))
 from content import *
 
@@ -63,7 +63,7 @@ def page(path, title, body, desc="", active="", og=""):
 <link rel="icon" href="{r}favicon.ico" sizes="any"><link rel="icon" href="{r}favicon-32.png" type="image/png" sizes="32x32"><link rel="icon" href="{r}favicon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="{r}apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{r}assets/site.css?v=20261130c">
+<link rel="stylesheet" href="{r}assets/site.css?v=20261130d">
 </head>
 <body>
 <header class="navbar">
@@ -141,8 +141,24 @@ def gallery(items):
     if not items: return ""
     return '<div class="gallery">' + "".join(f'<a href="{img(i)}"><img src="{img(i)}" alt="" loading="lazy"></a>' for i in items) + "</div>"
 
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+def sponsor_src(slug):
+    return f"assets/img/partenaires/sur-bleu/{slug}.png"
+
+def logo_h(src, area=8000, hmax=80, wmax=190):
+    """Height (px) giving every logo about the same visual area in the sponsor strip."""
+    with open(os.path.join(ROOT, src), "rb") as f:
+        w, h = struct.unpack(">II", f.read(24)[16:24])  # PNG IHDR
+    r = w / h
+    return round(min(hmax, (area / r) ** 0.5, wmax / r))
+
 def logos(items):
-    return '<div class="logos">' + "".join(f'<img src="{img(i)}" alt="Partenaire" loading="lazy">' for i in items) + "</div>"
+    """items: image paths, or (path, name) tuples so the name becomes the alt text."""
+    def one(i):
+        src, alt = i if isinstance(i, tuple) else (i, "Partenaire")
+        return f'<img src="{img(src)}" alt="{esc(alt)}" loading="lazy">'
+    return '<div class="logos">' + "".join(one(i) for i in items) + "</div>"
 
 # ------------------------------------------------------------------ build
 def build():
@@ -167,12 +183,8 @@ def build():
     nxt_html = (f'<section class="events-rot" id="prochains" aria-label="Prochains événements"><div class="wrap">'
                 f'<div class="ev-head"><h2 class="big">Prochains<br><em>événements</em></h2><div class="dots" id="dots" role="group" aria-label="Choisir un événement"></div></div>'
                 f'<div class="stage" id="stage" aria-live="polite">{slides}</div><div class="progress" aria-hidden="true"><i id="prog"></i></div></div></section>') if slides else ""
-    def logo_src(i):
-        f = "-".join(i.split("/")[:2]) + "-" + i.split("/")[-1]
-        img(i)
-        return "assets/img/logos/" + f
-    track1 = "".join(f'<img src="{logo_src(i)}" alt="Commanditaire" loading="lazy">' for i in PARTNERS[0][1])
-    track2 = "".join(f'<img src="{logo_src(i)}" alt="" loading="lazy">' for i in PARTNERS[0][1])
+    track1 = "".join(f'<img src="{sponsor_src(s)}" alt="{esc(n)}" style="--h:{logo_h(sponsor_src(s))}px" loading="lazy">' for s, n in SPONSORS)
+    track2 = "".join(f'<img src="{sponsor_src(s)}" alt="" style="--h:{logo_h(sponsor_src(s))}px" loading="lazy">' for s, n in SPONSORS)
     sponsors_html = (f'<section class="sponsors" aria-label="Nos commanditaires"><h2>Nos commanditaires</h2>'
                      f'<div class="marquee"><div class="track">{track1}</div><div class="track" aria-hidden="true">{track2}</div></div></section>')
     # nouvelles de l'accueil : « Prochainement » (événement à venir) puis « Récemment »
