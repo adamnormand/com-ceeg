@@ -28,7 +28,7 @@ SHOW_PROGRAMME_PARTNERS = False
 # Mettre False pour la retirer du menu (la page reste accessible par son adresse).
 SHOW_STUDIO = True
 
-ARCHIVED_PROGRAMMES = {"pex", "cantine", "pdp"}   # Entreprendre X, Cantine, Développement professionnel
+ARCHIVED_PROGRAMMES = {"pex", "cantine", "pdp", "simulations"}   # Entreprendre X, Cantine, Développement professionnel, Simulations
 
 PROGRAMMES = [
  dict(slug="pex", title="Entreprendre X", card="2026/08/yes1.jpg",
