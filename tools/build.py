@@ -176,14 +176,14 @@ def build():
 </div></section>
 <div class="tagline"><div class="wrap">Nous entreprenons pour le futur de la Gaspésie !</div></div>
 {nxt_html}
-<section><div class="wrap grid3">
+<section><div class="wrap"><h2>Nouvelles</h2><p class="lead">Le Club Entrepreneur Étudiant de Gaspé vous invite à découvrir ses dernières actualités.</p>
+<div class="cards">{"".join(post_card(p[0]) for p in [p for p in POSTS if p[1] >= "2026"][:3])}</div><p><a class="btn" href="/nouvelles/">Toutes les nouvelles</a></p></div></section>
+<section class="alt"><div class="wrap grid3">
  <div><h2>Qui sommes-nous ?</h2>{"".join(f"<p>{x}</p>" for x in HOME_WHO)}</div>
  <div class="stack">{"".join(f'<img src="{img(i)}" alt="" loading="lazy">' for i in HOME_PHOTOS[:2])}</div>
  <div><h2>Qu’est-ce qu’on fait ?</h2>{"".join(f"<p>{x}</p>" for x in HOME_WHAT)}</div>
 </div></section>
-<section class="alt"><div class="wrap"><h2>Notre impact</h2><p class="lead">{HOME_IMPACT}</p><div class="cards">{progs}</div></div></section>
-<section><div class="wrap"><h2>Nouvelles</h2><p class="lead">Le Club Entrepreneur Étudiant de Gaspé vous invite à découvrir ses dernières actualités.</p>
-<div class="cards">{"".join(post_card(p[0]) for p in [p for p in POSTS if p[1] >= "2026"][:3])}</div><p><a class="btn" href="/nouvelles/">Toutes les nouvelles</a></p></div></section>'''
+<section><div class="wrap"><h2>Notre impact</h2><p class="lead">{HOME_IMPACT}</p><div class="cards">{progs}</div></div></section>'''
     page("", "Accueil", body, og="assets/img/hero-etudiants.jpg")
 
     # --- à propos
