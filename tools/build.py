@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Generate the static CEEG site into OUT from content.py."""
-import os, sys, html, datetime, shutil, struct
+import os, sys, json, html, datetime, shutil, struct
 sys.path.insert(0, os.path.dirname(__file__))
 from content import *
 
@@ -82,7 +82,7 @@ def page(path, title, body, desc="", active="", og="", noindex=False, jsonld="")
 <link rel="icon" href="{r}favicon.ico" sizes="any"><link rel="icon" href="{r}favicon-32.png" type="image/png" sizes="32x32"><link rel="icon" href="{r}favicon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="{r}apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{r}assets/site.css?v=20261130k">
+<link rel="stylesheet" href="{r}assets/site.css?v=20261130l">
 </head>
 <body>
 <header class="navbar">
@@ -104,7 +104,7 @@ def page(path, title, body, desc="", active="", og="", noindex=False, jsonld="")
  </div>
  <div class="wrap legal"><span>© {TODAY.year} Club Entrepreneur Étudiant Gaspé</span><a href="{r}privacy-policy/">Politique de confidentialité</a></div>
 </footer>
-<script src="{r}assets/site.js?v=20261130d"></script>
+<script src="{r}assets/site.js?v=20261130f"></script>
 </body>
 </html>
 """
@@ -310,7 +310,14 @@ def build():
     years = {}
     for e in past: years.setdefault(e[1][:4], []).append(e)
     pastb = "".join(f'<h3 class="year">{y}</h3><div class="events">{"".join(ev_row(e) for e in es)}</div>' for y, es in sorted(years.items(), reverse=True))
+    _cal = [{"d": e[1][:10], "t": e[4], "h": ("" if e[3] or e[1][11:16] == "00:00" else e[1][11:16].replace(":", " h ").replace(" h 00", " h")), "a": e[0] + "-" + e[1][:10]} for e in sorted(EVENTS, key=lambda e: e[1])]
+    _calj = json.dumps(_cal, ensure_ascii=False).replace("</", "<\\/")
+    cal_html = ('<section class="cal-sec" aria-label="Calendrier des événements"><div class="wrap"><h2>Calendrier</h2>'
+                '<div class="cal-wrap"><div class="cal" id="cal"><p class="cal-fallback">Le calendrier se charge… Les événements sont listés plus bas.</p></div>'
+                '<div class="cal-list" id="cal-list" aria-live="polite"></div></div>'
+                f'<script type="application/json" id="cal-data">{_calj}</script></div></section>')
     body = hero("Événements", "Partys, ateliers, colloques et activités de financement organisés par le Club.", "assets/img/clq-2026-gala.jpg") + f'''
+{cal_html}
 <section><div class="wrap"><h2>À venir</h2><div class="events">{up}</div></div></section>
 <section class="alt"><div class="wrap"><h2>Archives</h2>{pastb}</div></section>'''
     page("evenements/", "Événements", body, desc="Partys, ateliers, colloques et activités de financement du Club Entrepreneur Étudiant Gaspé : événements à venir et archives.", active="evenements/")

@@ -60,3 +60,51 @@
   }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
   els.forEach(function (el) { io.observe(el); });
 })();
+
+/* calendrier des événements */
+(function () {
+  var box = document.getElementById('cal'), list = document.getElementById('cal-list'), raw = document.getElementById('cal-data');
+  if (!box || !raw) return;
+  var evs; try { evs = JSON.parse(raw.textContent); } catch (e) { return; }
+  var MOIS = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+  var DOW = ['D','L','M','M','J','V','S'], ABR = ['janv','févr','mars','avr','mai','juin','juil','août','sept','oct','nov','déc'];
+  var now = new Date(), todayKey = now.getFullYear() + '-' + p2(now.getMonth() + 1) + '-' + p2(now.getDate());
+  var y = now.getFullYear(), m = now.getMonth();
+  // si le mois courant n'a rien et qu'un événement s'en vient, on ouvre ce mois-là
+  if (!evs.some(function (e) { return e.d.slice(0, 7) === y + '-' + p2(m + 1) && e.d >= todayKey; })) {
+    var nx = evs.filter(function (e) { return e.d >= todayKey; })[0];
+    if (nx) { y = +nx.d.slice(0, 4); m = +nx.d.slice(5, 7) - 1; }
+  }
+  var minY = +evs[0].d.slice(0, 4), minM = +evs[0].d.slice(5, 7) - 1, last = evs[evs.length - 1];
+  var maxY = Math.max(+last.d.slice(0, 4), now.getFullYear()), maxM = +last.d.slice(0, 4) >= now.getFullYear() ? +last.d.slice(5, 7) - 1 : now.getMonth();
+  function p2(n) { return (n < 10 ? '0' : '') + n; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function render() {
+    var key = y + '-' + p2(m + 1), first = new Date(y, m, 1).getDay(), days = new Date(y, m + 1, 0).getDate();
+    var byDay = {};
+    evs.forEach(function (e) { if (e.d.slice(0, 7) === key) (byDay[+e.d.slice(8)] = byDay[+e.d.slice(8)] || []).push(e); });
+    var h = '<div class="cal-head"><button type="button" class="cal-nav" id="cal-prev" aria-label="Mois précédent">&#8249;</button>'
+          + '<h3 class="cal-title" aria-live="polite">' + MOIS[m] + ' ' + y + '</h3>'
+          + '<button type="button" class="cal-nav" id="cal-next" aria-label="Mois suivant">&#8250;</button></div><div class="cal-grid" role="grid">';
+    DOW.forEach(function (d) { h += '<div class="cal-dow" aria-hidden="true">' + d + '</div>'; });
+    for (var i = 0; i < first; i++) h += '<span class="cal-d out"></span>';
+    for (var d = 1; d <= days; d++) {
+      var k = key + '-' + p2(d), cls = 'cal-d' + (k === todayKey ? ' today' : ''), ds = byDay[d];
+      if (ds) {
+        cls += ' has' + (k < todayKey ? ' past' : '');
+        h += '<a class="' + cls + '" href="#' + esc(ds[0].a) + '" aria-label="' + d + ' ' + MOIS[m] + ' : ' + esc(ds.map(function (e) { return e.t; }).join(', ')) + '">' + d + '</a>';
+      } else h += '<span class="' + cls + '">' + d + '</span>';
+    }
+    box.innerHTML = h + '</div>';
+    var all = evs.filter(function (e) { return e.d.slice(0, 7) === key; });
+    list.innerHTML = '<h3>' + MOIS[m] + ' ' + y + '</h3>' + (all.length ? '<ul>' + all.map(function (e) {
+      return '<li><a href="#' + esc(e.a) + '"><span class="dt">' + (+e.d.slice(8)) + '<small>' + ABR[+e.d.slice(5, 7) - 1] + '</small></span><span class="tt">' + esc(e.t) + (e.h ? '<small>' + esc(e.h) + '</small>' : '') + '</span></a></li>';
+    }).join('') + '</ul>' : '<p class="cal-none">Aucun événement ce mois-ci.</p>');
+    var pv = document.getElementById('cal-prev'), nt = document.getElementById('cal-next');
+    pv.disabled = (y < minY || (y === minY && m <= minM)); nt.disabled = (y > maxY || (y === maxY && m >= maxM));
+    pv.style.opacity = pv.disabled ? .35 : 1; nt.style.opacity = nt.disabled ? .35 : 1;
+    pv.onclick = function () { if (pv.disabled) return; m--; if (m < 0) { m = 11; y--; } render(); };
+    nt.onclick = function () { if (nt.disabled) return; m++; if (m > 11) { m = 0; y++; } render(); };
+  }
+  render();
+})();
