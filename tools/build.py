@@ -82,7 +82,7 @@ def page(path, title, body, desc="", active="", og="", noindex=False, jsonld="")
 <link rel="icon" href="{r}favicon.ico" sizes="any"><link rel="icon" href="{r}favicon-32.png" type="image/png" sizes="32x32"><link rel="icon" href="{r}favicon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="{r}apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{r}assets/site.css?v=20261130j">
+<link rel="stylesheet" href="{r}assets/site.css?v=20261130k">
 </head>
 <body>
 <header class="navbar">
@@ -126,8 +126,8 @@ def redirect(path, target_from_root, keep_hash=False):
                 f'<meta name="robots" content="noindex">{js}<meta http-equiv="refresh" content="0; url={t}">'
                 f'<link rel="canonical" href="{t}"></head><body><p><a href="{t}">Continuer</a></p></body></html>')
 
-def hero(title, sub="", image=""):
-    bg = f' style="--hero:url(\'{img(image)}\')"' if image else ""
+def hero(title, sub="", image="", pos=""):
+    bg = f' style="--hero:url(\'{img(image)}\'){f";--hero-pos:{pos}" if pos else ""}"' if image else ""
     cls = "page-hero has-img" if image else "page-hero"
     return f'<section class="{cls}"{bg}><div class="wrap"><p class="ph-kicker">Club Entrepreneur Étudiant Gaspé</p><h1>{esc(title)}</h1>{f"<p>{sub}</p>" if sub else ""}</div></section>'
 
@@ -324,7 +324,7 @@ def build():
     grp = "".join(f'<div class="box"><h3>{g}</h3>{"".join(f"{mail_p(m)}" for m in ms)}</div>' for g, ms in CONTACT_GROUPS)
     icons = "".join(f'<a href="{u}" rel="noopener" aria-label="{n}"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">{ICONS[n]}</svg></a>' for n, u in SOCIAL.items())
     social = "".join(f'<a class="btn ghost" href="{u}" rel="noopener">{n}</a> ' for n, u in SOCIAL.items())
-    body = hero("Nous joindre", "", "2024/04/20231103_150914-min-scaled.jpg") + f'''<section><div class="wrap"><p class="lead">{CONTACT_INTRO}</p>
+    body = hero("Nous joindre", "", "assets/img/hero-nous-joindre.jpg", "91%") + f'''<section><div class="wrap"><p class="lead">{CONTACT_INTRO}</p>
 <div class="boxes"><div class="box"><h3>Locaux</h3><p>{CONTACT_LOCAL}</p></div>
 <div class="box"><h3>Coordonnées</h3><p><a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a></p><p><a href="tel:+15142223064">{CONTACT_PHONE}</a></p></div>
 <div class="box"><h3>Social</h3><p>@ceegim sur toutes les plateformes</p><p>{social}</p></div></div>
