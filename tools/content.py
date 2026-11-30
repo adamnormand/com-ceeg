@@ -96,12 +96,15 @@ MISSION = "Favoriser l'esprit d'entreprise chez les étudiants et la communauté
 VISION = "Un club-école reconnu au Québec, opéré par ses étudiants, encadré par un CA de professeurs, financé par ses propres activités, et dont chaque cohorte reprend le flambeau avec un cahier de passation plutôt qu’avec un souvenir."
 ABOUT_IMGS = ["2024/04/20231103_151121.jpg", "2024/04/IMG_0440.jpg"]
 MEMBERS = [
- ("Maxim Chaput","2024/04/Maxim_Chaput.jpg"),("Émy Dumaresq","2024/04/Emy_Dumaresq.jpg"),
- ("Carolane Coté","2024/04/Carolane_Cote-2.jpg"),("Thomas Whitty","2024/04/20231104_215812-400x600.jpg"),
- ("Marilou Coté","2024/04/Marilou_Cote.jpg"),("Adam Normand","2024/04/1699123429735-1-400x600.jpg"),
- ("Cassie Rémillard","2024/04/Cassie_Remillard.jpg"),("Éric Guenette","2024/04/Eric_Guenette.jpg"),
+ ("Adam Normand","2024/04/1699123429735-1-400x600.jpg"),("Éric Guenette","2024/04/Eric_Guenette.jpg"),
 ]
 ALUMNI = [
+ ("Maxim Chaput","2024/04/Maxim_Chaput.jpg",""),
+ ("Émy Dumaresq","2024/04/Emy_Dumaresq.jpg",""),
+ ("Carolane Coté","2024/04/Carolane_Cote-2.jpg",""),
+ ("Thomas Whitty","2024/04/20231104_215812-400x600.jpg",""),
+ ("Marilou Coté","2024/04/Marilou_Cote.jpg",""),
+ ("Cassie Rémillard","2024/04/Cassie_Remillard.jpg",""),
  ("Jordan Dunn","2024/05/400434308_1675837552906606_1893513502664205272_n-400x600.jpg",""),
  ("Louis-Thomas Roy","2024/05/438333142_2447048635477791_6827236886493433554_n-1-e1714570513950-500x750.jpg","Louis-Thomas Roy peut vous aider à développer vos projets et même vous en suggérer. Vous le voulez dans votre équipe si vous êtes innovant et ouvert aux propositions. Il a contribué à de nombreux évènements festifs du Club Entrepreneur Étudiant Gaspé et en a très bien assuré la sécurité des gens et des lieux."),
  ("Dia Djeinabou","2024/04/Dia_Djeinabou.jpg",""),
