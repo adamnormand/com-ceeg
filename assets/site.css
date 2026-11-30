@@ -162,7 +162,8 @@ time{display:block;font-size:.82rem;color:var(--soft);font-weight:500;margin-bot
 .boxes{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px;margin:1.5rem 0 2.5rem}
 .box{background:#fff;color:var(--ink);border-radius:var(--r);padding:1.4rem;border-top:4px solid var(--orange)}
 .box h3{color:var(--navy)}
-.box a{color:var(--blue)}
+.box a{color:var(--blue);overflow-wrap:anywhere}
+.box a[href^="mailto:"]{font-size:.88rem}
 .box a.btn.ghost{color:var(--navy);border-color:var(--navy)}
 .box a.btn.ghost:hover{color:var(--orange-2);border-color:var(--orange-2)}
 .box p{margin:.3em 0}

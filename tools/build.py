@@ -160,6 +160,10 @@ def logos(items):
         return f'<img src="{img(src)}" alt="{esc(alt)}" loading="lazy">'
     return '<div class="logos">' + "".join(one(i) for i in items) + "</div>"
 
+def mail_p(m):
+    """Courriel cliquable; peut passer à la ligne juste avant le @."""
+    return '<p><a href="mailto:' + m + '">' + m.replace("@", "<wbr>@") + '</a></p>'
+
 # ------------------------------------------------------------------ build
 def build():
     if os.path.isdir(OUT):
@@ -267,7 +271,7 @@ def build():
     page("partenaires/", "Partenaires", body, desc=PARTNERS_INTRO, active="partenaires/")
 
     # --- nous joindre
-    grp = "".join(f'<div class="box"><h3>{g}</h3>{"".join(f"<p><a href=\"mailto:{m}\">{m}</a></p>" for m in ms)}</div>' for g, ms in CONTACT_GROUPS)
+    grp = "".join(f'<div class="box"><h3>{g}</h3>{"".join(f"{mail_p(m)}" for m in ms)}</div>' for g, ms in CONTACT_GROUPS)
     icons = "".join(f'<a href="{u}" rel="noopener" aria-label="{n}"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">{ICONS[n]}</svg></a>' for n, u in SOCIAL.items())
     social = "".join(f'<a class="btn ghost" href="{u}" rel="noopener">{n}</a> ' for n, u in SOCIAL.items())
     body = hero("Nous joindre", "", "2024/04/20231103_150914-min-scaled.jpg") + f'''<section><div class="wrap"><p class="lead">{CONTACT_INTRO}</p>
