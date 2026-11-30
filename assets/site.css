@@ -109,7 +109,11 @@ h2.big:after{display:none!important}
 
 /* ---------- bannière des pages intérieures ---------- */
 .page-hero{position:relative;overflow:hidden;isolation:isolate;background:var(--navy-2);color:#fff;padding:clamp(72px,10vw,136px) 0 clamp(56px,8vw,100px)}
-.page-hero.has-img{background:linear-gradient(180deg,rgba(0,26,69,.80) 0%,rgba(0,26,69,.72) 40%,rgba(0,26,69,.80) 62%,rgba(0,26,69,.93) 82%,rgb(0,26,69) 100%),var(--hero) center var(--hero-pos,35%)/cover no-repeat}
+/* Bandeau du haut de chaque page : même effet « fenêtre » que l'accueil. Le calque photo est fixe et a la taille
+   et la position du bandeau au chargement (--ph-top/--ph-h, mis par site.js), donc le cadrage reste le même. */
+.page-hero.has-img{background:transparent;clip-path:inset(0)}
+.page-hero.has-img:before{content:"";position:fixed;left:0;width:100%;top:var(--ph-top,var(--bar));height:var(--ph-h,60vh);z-index:-2;background:var(--hero) center var(--hero-pos,35%)/cover no-repeat}
+.page-hero.has-img:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,26,69,.80) 0%,rgba(0,26,69,.72) 40%,rgba(0,26,69,.80) 62%,rgba(0,26,69,.93) 82%,rgb(0,26,69) 100%)}
 .page-hero .wrap{position:relative}
 .page-hero .wrap:after{content:"";display:block;width:72px;height:6px;border-radius:3px;background:var(--orange);margin-top:1.6rem}
 .ph-kicker{display:flex;align-items:center;gap:12px;font:600 .78rem Poppins,sans-serif!important;text-transform:uppercase;letter-spacing:.18em;color:var(--soft);margin:0 0 1rem!important}

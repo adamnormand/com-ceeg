@@ -9,6 +9,17 @@
     });
   }
 
+  // Bandeaux des pages : le calque photo fixe prend la position et la hauteur du bandeau au chargement
+  var heroes = document.querySelectorAll('.page-hero.has-img');
+  function sizeHeroes() {
+    for (var k = 0; k < heroes.length; k++) {
+      var h = heroes[k];
+      h.style.setProperty('--ph-top', (h.getBoundingClientRect().top + window.pageYOffset) + 'px');
+      h.style.setProperty('--ph-h', h.offsetHeight + 'px');
+    }
+  }
+  if (heroes.length) { sizeHeroes(); window.addEventListener('resize', sizeHeroes); window.addEventListener('load', sizeHeroes); }
+
   // Événements : un à la fois, en boucle (accueil seulement)
   var stage = document.getElementById('stage');
   if (!stage) return;
