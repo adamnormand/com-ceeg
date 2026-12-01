@@ -204,8 +204,6 @@ POSTS = [
   "<p>Le Club Entrepreneur t’invite à fêter la fin de session le vendredi 4 décembre à la Légion de Gaspé. DJ Calone aux platines dès 22 h. Entrée : 5 $.</p>",[]),
  ("party-fin-de-session-1er-mai-2027","2026-11-30","Beach Party de fin de session le 1er mai 2027","2026/11/Facebook-rose-1-1.png",
   "<p>Note la date : le 1er mai 2027, de 21 h à 3 h, le Beach Party de fin de session revient à la Légion canadienne, 197 rue Jacques-Cartier, Gaspé. Entrée : 10 $.</p><p><a href=\"https://www.zeffy.com/fr-CA/ticketing/party-fin-de-session-5\" rel=\"noopener\">Billets</a></p>",[]),
- ("dj-calone-au-festif-2026-09-19-a-22h","2026-09-17","DJ Calone au Festif 2026-09-19 à 22h","2026/09/Creation-sans-titre-2.png",
-  "<p>Venez découvrir DJ Calone à La Voûte ce samedi 19 septembre à 22 h !</p>",[]),
  ("annonce-du-foxparty-2-0","2024-05-15","Annonce du FOXPARTY 2.0","2024/05/443716063_775895857976098_3707684627319360449_n-1.jpg",
   "<p>🎉🍹 Soirée au Bar Apollo de Rivière-au-Renard ! 🍹🎉</p><p>Salut tout le monde !</p><p>Vous cherchez une soirée cool à ne pas manquer ? On a ce qu’il vous faut ! Venez briller avec nous au Bar Apollo de Rivière-au-Renard pour notre soirée Neon Moon ! Alors, prêts à faire la fête avec nous ?</p><p>À très bientôt !</p>",[]),
  ("gala-finissant-2024","2024-05-13","Gala finissant 2024","2024/05/IMG_0543.jpeg",
@@ -259,7 +257,6 @@ POSTS = [
 POST_EVENT_DATE = {
  "soiree-fin-de-session-4-decembre-2026": "2026-12-04",
  "party-fin-de-session-1er-mai-2027": "2027-05-01",
- "dj-calone-au-festif-2026-09-19-a-22h": "2026-09-19",
 }
 
 # ---------------------------------------------------------------- événements
